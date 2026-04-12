@@ -1,0 +1,17 @@
+# Build output
+/build/
+*.o
+*.a
+*.so
+*.dylib
+
+# Dependencies
+/node_modules/
+
+# IDE & OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment files
+.env

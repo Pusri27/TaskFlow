@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskflow_cpp_app
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./public:/app/public
+      - ./config:/app/config
+    environment:
+      - DATABASE_URL=postgresql://neondb_owner:npg_gJ5vnSx2GYNz@ep-cool-morning-azvoau89-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - PORT=8080
+    restart: always

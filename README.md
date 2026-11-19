@@ -1,9 +1,19 @@
+---
+title: TaskFlow Enterprise
+emoji: ⚡
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # ⚡ TaskFlow Enterprise — High-Performance Project Management System
 
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Drogon Framework](https://img.shields.io/badge/Framework-Drogon_v1.9-000000?style=for-the-badge&logo=c&logoColor=white)](https://drogon.org/)
 [![PostgreSQL](https://img.shields.io/badge/Database-Neon_PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
-[![Google Cloud Run](https://img.shields.io/badge/Cloud-Google_Cloud_Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
+[![Hugging Face Spaces](https://img.shields.io/badge/Cloud-Hugging_Face_Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces)
 [![Docker](https://img.shields.io/badge/Container-Docker_Multi--Stage-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
@@ -11,10 +21,12 @@
 
 ---
 
-## 🌐 Live Production Deployment
+## 🌐 Free-Tier Cloud Deployment (Hugging Face Spaces — Docker SDK)
 
-* 🌐 **Production Web Application**: [https://taskflow-cpp-app-295200560470.asia-southeast1.run.app](https://taskflow-cpp-app-295200560470.asia-southeast1.run.app)
-* 🟢 **Production Health Check**: [https://taskflow-cpp-app-295200560470.asia-southeast1.run.app/health](https://taskflow-cpp-app-295200560470.asia-southeast1.run.app/health)
+Hosted 100% on free-tier infrastructure (Zero GCP):
+* 🤗 **Compute**: **Hugging Face Spaces** (Docker SDK — Free 16GB RAM, 2 vCPU, port `7860`)
+* 🐘 **Database**: **Neon Serverless PostgreSQL** (Free Tier)
+* 🔐 **Secrets**: Configure `DATABASE_URL` (or `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`) and `JWT_SECRET` in **Space Settings → Variables and secrets**.
 
 ---
 
@@ -25,8 +37,8 @@
 * **JWT Security & SHA-256 Hashing**: Multi-tenant workspace data isolation and token-based authentication middleware (`JwtFilter.cc`).
 
 ### ☁️ Cloud & Database Infrastructure
-* **Neon Serverless PostgreSQL**: Native Drogon DB Client connection pooler with `sslmode=require` and auto-scaling serverless branching.
-* **Google Cloud Run Containerization**: Multi-stage `Dockerfile` optimizing runtime binaries into compressed containers deployed to Google Cloud Run.
+* **Neon Serverless PostgreSQL**: Native Drogon DB Client connection pooler with `sslmode=require` and auto-scaling serverless branching, configured dynamically via `entrypoint.sh` from environment secrets.
+* **Hugging Face Spaces Docker Containerization**: Multi-stage `Dockerfile` running as non-root UID `1000` on port `7860` with minimal runtime image footprint.
 
 ### 📊 5 Interactive Navigation View Modes
 1. **Kanban Board**: Drag-and-drop status column organization (TO DO, IN PROGRESS, DONE).
@@ -36,7 +48,7 @@
 5. **Spreadsheet Table View**: Compact high-density grid for quick row updates.
 
 ### 🤖 AI Assistant Copilot Engine
-* **Gemini AI Integration**: Embedded Copilot widget (`gemini-2.5-flash-openai`) converting natural language prompts into structured task breakdowns, sub-task checklists, and Story Points estimations.
+* **Zero-Cost Smart Copilot**: Built-in intelligent task breakdown engine with optional free-tier OpenRouter integration for generating structured task descriptions, sub-task checklists, and Story Points estimations.
 
 ---
 
@@ -46,8 +58,8 @@
 |-------|------------|-------------------------|
 | **Core Engine** | Modern C++ (C++17) | Maximum memory efficiency & raw CPU throughput |
 | **Web Framework** | [Drogon Framework](https://drogon.org/) | Async non-blocking HTTP controller event loop |
-| **Cloud Database** | [Neon PostgreSQL](https://neon.tech/) | Serverless PostgreSQL pooler with SSL connection |
-| **Cloud Platform** | [Google Cloud Run](https://cloud.google.com/run) | Auto-scaling managed container hosting |
+| **Cloud Database** | [Neon PostgreSQL](https://neon.tech/) | Serverless PostgreSQL pooler with SSL connection (Free Tier) |
+| **Cloud Platform** | [Hugging Face Spaces](https://huggingface.co/spaces) | Free Docker container hosting (16GB RAM, 2 vCPU) |
 | **Build System** | CMake 3.15+ | Cross-platform build orchestration |
 | **Frontend SPA** | Vanilla HTML5 + CSS3 + ES6 JS | Glassmorphic dark mode interface served directly by Drogon |
 

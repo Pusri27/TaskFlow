@@ -5,11 +5,16 @@ services:
       dockerfile: Dockerfile
     container_name: taskflow_cpp_app
     ports:
-      - "8085:8080"
+      - "8085:7860"
     volumes:
       - ./public:/app/public
-      - ./config:/app/config
     environment:
-      - DATABASE_URL=postgresql://neondb_owner:npg_gJ5vnSx2GYNz@ep-cool-morning-azvoau89-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
-      - PORT=8080
+      - DATABASE_URL=${DATABASE_URL:-}
+      - DB_HOST=${DB_HOST:-localhost}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${DB_NAME:-neondb}
+      - DB_USER=${DB_USER:-neondb_owner}
+      - DB_PASS=${DB_PASS:-}
+      - PORT=7860
+      - JWT_SECRET=${JWT_SECRET:-local-dev-jwt-secret}
     restart: always

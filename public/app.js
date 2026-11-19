@@ -92,9 +92,9 @@ let authToken = localStorage.getItem('jira_token') || null;
 let portalAuthMode = 'login'; // 'login' or 'register'
 let draggedIssueId = null;
 
-// Embedded AI API Configuration
-const KIE_API_KEY = 'e54fc7c8248373b18532e550b8dfb1b8';
-const KIE_ENDPOINT = 'https://api.kie.ai/v1/chat/completions';
+// Optional Free-Tier OpenRouter AI Configuration (never hardcode API keys in frontend)
+const OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+const OPENROUTER_FREE_MODEL = 'google/gemma-3-27b-it:free';
 
 // Vector SVG Icon Definitions
 const SVG_ICONS = {
@@ -1537,26 +1537,29 @@ function addCommentItem() {
   broadcastNotificationToWorkspace(`💬 ${username} commented on TF-${currentIssueId}: "${content.slice(0,40)}..."`);
 }
 
-/* AI Assistant API Integration */
+/* AI Assistant API Integration (100% Free Tier: Optional OpenRouter :free + Built-in Copilot Engine) */
 async function callAiAssistantApi(promptText) {
-  try {
-    const res = await fetch(KIE_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${KIE_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: 'gemini-2.5-flash-openai',
-        messages: [{ role: 'user', content: promptText }]
-      })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.choices[0].message.content;
+  const userApiKey = localStorage.getItem('taskflow_openrouter_key') || '';
+  if (userApiKey) {
+    try {
+      const res = await fetch(OPENROUTER_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${userApiKey}`
+        },
+        body: JSON.stringify({
+          model: OPENROUTER_FREE_MODEL,
+          messages: [{ role: 'user', content: promptText }]
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return data.choices[0].message.content;
+      }
+    } catch (err) {
+      console.warn('OpenRouter free API notice, using built-in smart Copilot engine:', err);
     }
-  } catch (err) {
-    console.warn('AI Assistant API call notice, using smart Copilot engine:', err);
   }
 
   return generateAiFallbackResponse(promptText);

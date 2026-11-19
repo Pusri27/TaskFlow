@@ -2,7 +2,7 @@
   "listeners": [
     {
       "address": "0.0.0.0",
-      "port": 8080,
+      "port": 7860,
       "https": false
     }
   ],
@@ -10,18 +10,18 @@
     {
       "name": "default",
       "rdbms": "postgresql",
-      "host": "ep-cool-morning-azvoau89-pooler.c-3.ap-southeast-1.aws.neon.tech",
+      "host": "localhost",
       "port": 5432,
       "dbname": "neondb",
       "user": "neondb_owner",
-      "passwd": "npg_gJ5vnSx2GYNz",
+      "passwd": "",
       "is_fast": false,
       "client_number": 2,
       "sslmode": "require"
     }
   ],
   "app": {
-    "number_of_threads": 4,
+    "number_of_threads": 2,
     "enable_compression": true,
     "document_root": "./public",
     "home_page": "index.html",

@@ -11,8 +11,8 @@ config_path = sys.argv[1]
 with open(config_path, "r", encoding="utf-8") as f:
     cfg = json.load(f)
 
-# 1. Dynamic PORT (Hugging Face Spaces defaults to 7860)
-port = int(os.environ.get("PORT", cfg["listeners"][0].get("port", 7860)))
+# 1. Dynamic PORT (Vercel Container Functions default to 80; overridden by PORT env var)
+port = int(os.environ.get("PORT", cfg["listeners"][0].get("port", 80)))
 cfg["listeners"][0]["address"] = "0.0.0.0"
 cfg["listeners"][0]["port"] = port
 

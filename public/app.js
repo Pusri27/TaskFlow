@@ -89,9 +89,9 @@ async function enterDemoWorkspace(triggerBtn) {
     return { ok: false };
   };
 
-  let result = await tryLoginOrRegister('admin_lead', 'password123');
+  let result = await tryLoginOrRegister('demo_lead', 'demo123456');
   if (!result.ok) {
-    result = await tryLoginOrRegister('demo_lead', 'demo123456');
+    result = await tryLoginOrRegister('admin_lead', 'password123');
   }
 
   const finalUsername = result.ok ? result.username : 'demo_lead';
@@ -924,10 +924,14 @@ function renderJiraRoadmapView() {
     const label = issue.label || 'Backend';
 
     const barVariant = issue.status === 'completed' ? 'bar-done' : (issue.status === 'pending' ? 'bar-todo' : '');
+    const keyPrefix = `TF-${issue.id}`;
+    const displayTitle = (issue.title || '').startsWith(keyPrefix)
+      ? issue.title
+      : `${keyPrefix}: ${issue.title}`;
 
     row.innerHTML = `
       <div class="roadmap-info">
-        <h4>TF-${issue.id}: ${escapeHtml(issue.title)}</h4>
+        <h4>${escapeHtml(displayTitle)}</h4>
         <span class="label-tag tag-${label.toLowerCase()}">${escapeHtml(label)}</span>
       </div>
       <div class="roadmap-bar-container">

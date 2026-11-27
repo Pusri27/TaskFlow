@@ -387,6 +387,14 @@ button, input, select, textarea {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-subdued);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.frame-address svg {
+  flex-shrink: 0;
 }
 
 .frame-sep {
@@ -396,6 +404,8 @@ button, input, select, textarea {
 .frame-path {
   color: var(--text-main);
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .frame-pill {
@@ -406,6 +416,8 @@ button, input, select, textarea {
   border: 1px solid var(--accent-border);
   padding: 2px 8px;
   border-radius: 999px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .preview-mockup {
@@ -2042,6 +2054,8 @@ select.jira-input:focus,
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
 }
 
 .status-badge-sm.status-pending { background: #F3F4F6; color: #4B5563; }
@@ -2304,6 +2318,19 @@ select.jira-input:focus,
   padding: 0.68rem 0.9rem;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
+  vertical-align: middle;
+}
+
+.spreadsheet-table td:first-child,
+.spreadsheet-table td:nth-child(3),
+.spreadsheet-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.spreadsheet-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-subdued);
 }
 
 .spreadsheet-table tbody tr:last-child td {
@@ -2874,11 +2901,33 @@ select.jira-input:focus,
 
 @media (max-width: 640px) {
   .hero-section {
-    padding: 2.75rem 1rem 3rem;
+    padding: 2.5rem 1rem 3rem;
   }
 
   .nav-container {
-    padding: 0.65rem 1rem;
+    padding: 0.65rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .brand-stack-tag {
+    display: none;
+  }
+
+  .landing-nav-actions {
+    gap: 6px;
+  }
+
+  .landing-nav-actions .btn {
+    padding: 0.4rem 0.68rem;
+    font-size: 0.78rem;
+  }
+
+  .frame-bar {
+    padding: 8px 10px;
+  }
+
+  .frame-pill {
+    display: none;
   }
 
   .form-row-2,
@@ -2894,5 +2943,24 @@ select.jira-input:focus,
 
   .jira-topbar {
     padding: 0 0.75rem;
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .topbar-csv-btn {
+    display: none;
+  }
+
+  #createIssueBtn {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .jira-avatar-profile {
+    padding-left: 4px;
+    gap: 2px;
   }
 }

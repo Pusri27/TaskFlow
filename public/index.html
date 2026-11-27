@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow — C++17 Issue & Sprint Tracker</title>
+  <title>TaskFlow — Issue Tracking &amp; Sprint Planning</title>
 
   <!-- Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,18 +30,17 @@
             </svg>
           </div>
           <span>TaskFlow</span>
-          <span class="brand-stack-tag">C++17</span>
         </a>
 
         <nav class="landing-links" aria-label="Primary">
-          <a href="#preview">Workspace</a>
-          <a href="#services">Capabilities</a>
-          <a href="#techstack">Architecture</a>
+          <a href="#preview">Product</a>
+          <a href="#services">Features</a>
+          <a href="#workflow">Workflow</a>
         </nav>
 
         <div class="landing-nav-actions">
           <button id="landingLoginBtn" type="button" class="btn btn-landing-ghost">Sign in</button>
-          <button id="landingSignupBtn" type="button" class="btn btn-landing-primary">Create account</button>
+          <button id="landingSignupBtn" type="button" class="btn btn-landing-primary">Get started</button>
         </div>
       </div>
     </header>
@@ -50,14 +49,9 @@
     <section class="hero-section">
       <div class="hero-container">
         <div class="hero-copy">
-          <div class="hero-badge">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Drogon C++17 Engine · Neon PostgreSQL · Multi-Tenant</span>
-          </div>
-
-          <h1 class="hero-title">Issue tracking built on native C++17.</h1>
+          <h1 class="hero-title">Issue tracking built for fast-moving teams.</h1>
           <p class="hero-description">
-            A fast, multi-tenant sprint workspace with Kanban, Backlog, Gantt Roadmap, Calendar, and Table views — powered by an async C++17 REST backend and serverless PostgreSQL.
+            Plan sprints, prioritize backlogs, and track delivery across Kanban, Roadmap, Calendar, and Table views — all inside one focused workspace.
           </p>
 
           <div class="hero-cta-buttons">
@@ -66,16 +60,16 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button id="heroGetStartedBtn" type="button" class="btn btn-hero-secondary">
-              <span>Create workspace</span>
+              <span>Create free workspace</span>
             </button>
           </div>
 
           <div class="hero-meta-bar">
-            <span>Zero setup required for demo</span>
+            <span>Free to try</span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <span>5 synchronized issue views</span>
+            <span>5 synchronized views</span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <span>CSV export &amp; sprint analytics</span>
+            <span>Team workspaces &amp; sprint analytics</span>
           </div>
         </div>
 
@@ -84,9 +78,9 @@
           <div class="frame-bar">
             <div class="frame-address">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>taskflow.pusriananda.site</span>
+              <span>app.taskflow</span>
               <span class="frame-sep">/</span>
-              <span class="frame-path">workspace / sprint-1</span>
+              <span class="frame-path">product-core / sprint-14</span>
             </div>
             <span class="frame-pill">Interactive preview</span>
           </div>
@@ -96,7 +90,7 @@
             <div class="mock-sidebar">
               <div class="mock-brand">
                 <div class="mock-logo">TF</div>
-                <div class="mock-title">TaskFlow Core</div>
+                <div class="mock-title">Product Core</div>
               </div>
               <div class="mock-workspace-badge">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -142,7 +136,7 @@
                         <span class="mock-key">TF-107</span>
                         <span class="tag-badge security">SECURITY</span>
                       </div>
-                      <h5>Multi-tenant workspace isolation</h5>
+                      <h5>Role-based workspace permissions</h5>
                       <div class="mock-card-foot"><span>5 pts</span><span class="avatar">A</span></div>
                     </div>
                     <div class="mock-card">
@@ -150,7 +144,7 @@
                         <span class="mock-key">TF-108</span>
                         <span class="tag-badge frontend">FRONTEND</span>
                       </div>
-                      <h5>Calendar drag-to-reschedule grid</h5>
+                      <h5>Drag-to-reschedule calendar view</h5>
                       <div class="mock-card-foot"><span>3 pts</span><span class="avatar">M</span></div>
                     </div>
                   </div>
@@ -165,7 +159,7 @@
                         <span class="mock-key">TF-104</span>
                         <span class="tag-badge backend">BACKEND</span>
                       </div>
-                      <h5>JWT filter middleware &amp; SHA-256 auth</h5>
+                      <h5>SSO session refresh &amp; token rotation</h5>
                       <div class="mock-card-foot"><span>5 pts</span><span class="avatar">P</span></div>
                     </div>
                     <div class="mock-card">
@@ -173,7 +167,7 @@
                         <span class="mock-key">TF-105</span>
                         <span class="tag-badge database">DATABASE</span>
                       </div>
-                      <h5>Connection pool memory audit</h5>
+                      <h5>Activity feed query latency audit</h5>
                       <div class="mock-card-foot"><span>3 pts</span><span class="avatar">B</span></div>
                     </div>
                   </div>
@@ -188,7 +182,7 @@
                         <span class="mock-key">TF-101</span>
                         <span class="tag-badge backend">BACKEND</span>
                       </div>
-                      <h5>Drogon C++17 async REST controllers</h5>
+                      <h5>Webhook delivery retry queue</h5>
                       <div class="mock-card-foot"><span>8 pts</span><span class="avatar">P</span></div>
                     </div>
                     <div class="mock-card">
@@ -196,7 +190,7 @@
                         <span class="mock-key">TF-102</span>
                         <span class="tag-badge database">DATABASE</span>
                       </div>
-                      <h5>Neon PostgreSQL SSL pooler setup</h5>
+                      <h5>Automated daily backup verification</h5>
                       <div class="mock-card-foot"><span>5 pts</span><span class="avatar">S</span></div>
                     </div>
                   </div>
@@ -206,28 +200,28 @@
               <!-- 2. BACKLOG VIEW -->
               <div id="mockViewBacklog" class="mock-view-panel hidden mock-panel-pad">
                 <div class="mock-panel-head">
-                  <strong>Sprint 1 Backlog</strong>
+                  <strong>Sprint 14 Backlog</strong>
                   <span>3 planned items</span>
                 </div>
                 <div class="mock-list-stack">
                   <div class="mock-list-item">
                     <div class="mock-list-left">
                       <span class="mock-key">TF-101</span>
-                      <span>Drogon C++17 async REST API integration</span>
+                      <span>Webhook delivery retry queue &amp; dead-letter logs</span>
                     </div>
                     <span class="mock-pts-pill">8 pts</span>
                   </div>
                   <div class="mock-list-item">
                     <div class="mock-list-left">
                       <span class="mock-key">TF-102</span>
-                      <span>Neon PostgreSQL TLS connection pooler</span>
+                      <span>Automated daily backup verification workflow</span>
                     </div>
                     <span class="mock-pts-pill">5 pts</span>
                   </div>
                   <div class="mock-list-item">
                     <div class="mock-list-left">
                       <span class="mock-key">TF-109</span>
-                      <span>Auto-move issue to Done at 100% checklist</span>
+                      <span>Auto-close parent issue at 100% checklist</span>
                     </div>
                     <span class="mock-pts-pill">2 pts</span>
                   </div>
@@ -237,20 +231,20 @@
               <!-- 3. ROADMAP VIEW -->
               <div id="mockViewRoadmap" class="mock-view-panel hidden mock-panel-pad">
                 <div class="mock-panel-head">
-                  <strong>Sprint Delivery Timeline</strong>
+                  <strong>Release Delivery Timeline</strong>
                   <span>Milestone progress</span>
                 </div>
                 <div class="mock-roadmap-stack">
                   <div class="mock-roadmap-row">
-                    <div class="mock-roadmap-meta"><span>TF-101 · C++17 HTTP Engine</span><span>100%</span></div>
+                    <div class="mock-roadmap-meta"><span>TF-101 · Webhook Delivery Pipeline</span><span>100%</span></div>
                     <div class="mock-bar-track"><div class="mock-bar-fill fill-done" style="width:100%;"></div></div>
                   </div>
                   <div class="mock-roadmap-row">
-                    <div class="mock-roadmap-meta"><span>TF-104 · JWT Middleware &amp; Auth</span><span>65%</span></div>
+                    <div class="mock-roadmap-meta"><span>TF-104 · SSO &amp; Session Security</span><span>65%</span></div>
                     <div class="mock-bar-track"><div class="mock-bar-fill fill-progress" style="width:65%;"></div></div>
                   </div>
                   <div class="mock-roadmap-row">
-                    <div class="mock-roadmap-meta"><span>TF-107 · Multi-Tenant Workspace Sync</span><span>30%</span></div>
+                    <div class="mock-roadmap-meta"><span>TF-107 · Role-Based Workspace Access</span><span>30%</span></div>
                     <div class="mock-bar-track"><div class="mock-bar-fill fill-todo" style="width:30%;"></div></div>
                   </div>
                 </div>
@@ -362,47 +356,47 @@
       </div>
     </section>
 
-    <!-- System Architecture Section -->
-    <section id="techstack" class="tech-section">
+    <!-- Workflow Section -->
+    <section id="workflow" class="tech-section">
       <div class="section-container">
         <div class="section-header-left">
-          <span class="section-kicker">ARCHITECTURE</span>
-          <h2>Engineered from the ground up in native C++17.</h2>
-          <p>Single-container deployment combining compiled async HTTP handlers with serverless PostgreSQL.</p>
+          <span class="section-kicker">WORKFLOW</span>
+          <h2>Built for how product and engineering teams ship.</h2>
+          <p>Move cleanly from backlog triage to release review without switching tools.</p>
         </div>
 
         <div class="tech-grid">
           <div class="tech-card">
             <div class="tech-header">
-              <span class="tech-tag">BACKEND</span>
-              <span class="tech-mono">C++17 · Drogon</span>
+              <span class="tech-tag">01 · PLAN</span>
+              <span class="tech-mono">Backlog &amp; Triage</span>
             </div>
-            <h4>Async REST Controllers</h4>
-            <p>Non-blocking epoll HTTP server handling authentication, issue CRUD, workspace membership, subtasks, and comments under <code>/api/v1</code>.</p>
+            <h4>Scope work in seconds</h4>
+            <p>Capture bugs, stories, and tasks in a shared backlog. Draft technical checklists, assign story points, and flag blocking dependencies up front.</p>
           </div>
 
           <div class="tech-card">
             <div class="tech-header">
-              <span class="tech-tag">DATABASE</span>
-              <span class="tech-mono">Neon PostgreSQL</span>
+              <span class="tech-tag">02 · EXECUTE</span>
+              <span class="tech-mono">Board, Calendar &amp; Roadmap</span>
             </div>
-            <h4>TLS Connection Pooling</h4>
-            <p>Serverless PostgreSQL connected via <code>sslmode=require</code> with parameterized queries, SHA-256 credential hashing, and health probes.</p>
+            <h4>Work in the view that fits</h4>
+            <p>Drag issues across sprint columns, reschedule due dates directly on the calendar, or monitor milestone progress from a single source of truth.</p>
           </div>
 
           <div class="tech-card">
             <div class="tech-header">
-              <span class="tech-tag">RUNTIME</span>
-              <span class="tech-mono">Docker · Vanilla JS</span>
+              <span class="tech-tag">03 · DELIVER</span>
+              <span class="tech-mono">Velocity &amp; Reporting</span>
             </div>
-            <h4>Zero-Bloat Frontend &amp; Container</h4>
-            <p>Multi-stage Dockerfile compiling the native binary and serving a zero-framework SPA with zero client bundler overhead.</p>
+            <h4>Keep every sprint predictable</h4>
+            <p>Review completion rates, balance story-point workload across teammates, and export structured sprint summaries to CSV whenever stakeholders ask.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Honest Minimal Footer -->
+    <!-- Commercial Footer -->
     <footer id="contact" class="landing-footer">
       <div class="footer-container">
         <div class="footer-left">
@@ -416,12 +410,12 @@
             </div>
             <span>TaskFlow</span>
           </div>
-          <p class="footer-sub">Built by <a href="https://pusriananda.site" target="_blank" rel="noopener noreferrer">Pusri Ananda</a> · C++17 Drogon &amp; Neon PostgreSQL</p>
+          <p class="footer-sub">&copy; 2026 TaskFlow. Issue tracking and sprint planning for product teams.</p>
         </div>
 
         <div class="footer-right">
           <button id="footerDemoBtn" type="button" class="btn btn-landing-ghost">Try live demo</button>
-          <button id="footerSignupBtn" type="button" class="btn btn-landing-primary">Open workspace</button>
+          <button id="footerSignupBtn" type="button" class="btn btn-landing-primary">Get started</button>
         </div>
       </div>
     </footer>
@@ -565,7 +559,7 @@
       <div class="sidebar-footer">
         <div class="system-status">
           <span class="status-indicator" aria-hidden="true"></span>
-          <span>C++17 API · Neon DB</span>
+          <span>All systems operational</span>
         </div>
       </div>
     </aside>
@@ -874,7 +868,7 @@
               <span>AI Breakdown</span>
             </button>
           </div>
-          <input type="text" id="issueSummary" class="jira-input" required placeholder="e.g. Optimize Drogon PostgreSQL connection pool" />
+          <input type="text" id="issueSummary" class="jira-input" required placeholder="e.g. Add webhook retry policy for failed billing events" />
         </div>
 
         <div class="form-row">
@@ -906,8 +900,8 @@
             <label for="issueBlockedBy">Blocked By</label>
             <select id="issueBlockedBy" class="jira-input">
               <option value="">None</option>
-              <option value="TF-101">TF-101 (Drogon Engine)</option>
-              <option value="TF-102">TF-102 (Neon Postgres)</option>
+              <option value="TF-101">TF-101 (Webhook retry queue)</option>
+              <option value="TF-102">TF-102 (Backup verification)</option>
             </select>
           </div>
         </div>

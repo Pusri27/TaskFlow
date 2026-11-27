@@ -144,8 +144,8 @@ function registerNewUserToDatabasePool(username) {
 let projectMembers = [];
 
 let notifications = [
-  { id: 1, text: 'Workspace synced with C++17 Drogon API', time: 'Just now' },
-  { id: 2, text: 'Multi-tenant workspace isolation active', time: '1m ago' }
+  { id: 1, text: 'Workspace synced and ready', time: 'Just now' },
+  { id: 2, text: 'Workspace access isolation active', time: '1m ago' }
 ];
 
 let currentView = 'board'; // 'board', 'backlog', 'roadmap', 'calendar', or 'table'
@@ -543,8 +543,8 @@ async function fetchIssuesForActiveUser(username) {
       issues = [
         {
           id: 101,
-          title: 'TF-101: High-Performance Drogon C++17 REST API Engine Integration',
-          description: 'Implementation of async non-blocking Drogon HTTP controllers for users, tasks, subtasks, and activity stream comments endpoints.',
+          title: 'TF-101: Webhook delivery retry queue and dead-letter logging',
+          description: 'Implement exponential backoff retries for outbound webhook deliveries with dead-letter inspection and replay endpoints.',
           status: 'completed',
           priority: 'high',
           type: 'story',
@@ -554,8 +554,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 102,
-          title: 'TF-102: Serverless PostgreSQL Neon DB Connection via SSL Pooler',
-          description: 'Configuration of Drogon DB Client pooler to Neon Serverless PostgreSQL with sslmode=require and auto-retry connection.',
+          title: 'TF-102: Automated daily database backup verification',
+          description: 'Schedule automated snapshot verification checks with integrity alerts and point-in-time recovery validation.',
           status: 'completed',
           priority: 'high',
           type: 'task',
@@ -565,8 +565,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 103,
-          title: 'TF-103: Precision Light Workspace UI & Design System',
-          description: 'Implementation of a clean, high-density light workspace interface with Inter + JetBrains Mono typography and responsive views.',
+          title: 'TF-103: Workspace design system & keyboard navigation polish',
+          description: 'Standardize surface tokens, table density, and accessible keyboard navigation across Board, Backlog, and Table views.',
           status: 'completed',
           priority: 'medium',
           type: 'story',
@@ -576,8 +576,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 104,
-          title: 'TF-104: JWT Auth Filter Middleware & SHA-256 Password Encryption',
-          description: 'Workspace access protection using Drogon JWT Filter middleware and secure SHA-256 password hashing in Neon DB.',
+          title: 'TF-104: SSO session refresh and token rotation hardening',
+          description: 'Add sliding session expiration, refresh token rotation, and automatic revocation on suspicious sign-in activity.',
           status: 'in_progress',
           priority: 'high',
           type: 'task',
@@ -587,19 +587,19 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 105,
-          title: 'TF-105: Memory Leak Optimization for Neon PostgreSQL Connection Pool',
-          description: 'Investigation and resolution of connection pooler memory allocation during peak concurrent traffic.',
+          title: 'TF-105: Activity feed query latency audit under peak load',
+          description: 'Profile slow pagination queries on large workspaces and add composite indexes for recent issue activity feeds.',
           status: 'in_progress',
           priority: 'high',
           type: 'bug',
           points: 3,
-          label: 'Backend',
+          label: 'Database',
           blocked_by: ''
         },
         {
           id: 106,
-          title: 'TF-106: AI Assistant Copilot Widget Integration (gemini-2.5-flash-openai)',
-          description: 'AI Copilot widget for automated task breakdown and estimations from natural language prompts.',
+          title: 'TF-106: AI issue breakdown and checklist drafting assistant',
+          description: 'Allow teams to draft structured issue descriptions and actionable engineering sub-tasks directly from a short summary.',
           status: 'in_progress',
           priority: 'medium',
           type: 'story',
@@ -609,8 +609,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 107,
-          title: 'TF-107: Multi-Tenant Data Isolation & Live Autocomplete Invite',
-          description: 'Live autocomplete search of registered database users and strict per-workspace data segregation.',
+          title: 'TF-107: Role-based workspace permissions and member invites',
+          description: 'Enforce owner and member permission boundaries with instant collaborator search and workspace invite links.',
           status: 'pending',
           priority: 'high',
           type: 'story',
@@ -620,8 +620,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 108,
-          title: 'TF-108: Multi-View Project Navigation (Backlog, Roadmap, Calendar, Table)',
-          description: '5 view modes navigation: Kanban Board, Jira Backlog, Gantt Timeline, 31-day Calendar, and Spreadsheet Table.',
+          title: 'TF-108: Drag-to-reschedule calendar due date grid',
+          description: 'Enable dragging issue pills across calendar dates to reschedule sprint deadlines with instant state sync.',
           status: 'pending',
           priority: 'medium',
           type: 'task',
@@ -631,8 +631,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 109,
-          title: 'TF-109: Automated Sub-tasks Checklist & Auto-Move Rule to DONE',
-          description: 'Sub-task checklist with percentage progress bar and automatic status transition to DONE when 100% completed.',
+          title: 'TF-109: Auto-transition parent issue to Done at 100% checklist',
+          description: 'Automatically move an issue to Done when every sub-task item in its checklist is marked complete.',
           status: 'pending',
           priority: 'medium',
           type: 'task',
@@ -642,8 +642,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 110,
-          title: 'TF-110: Burndown Chart & Team Workload Distribution Analytics',
-          description: 'SVG Sprint 1 Burndown line chart visualization and team Story Points workload allocation bars.',
+          title: 'TF-110: Sprint burndown chart and team workload analytics',
+          description: 'Visualize ideal versus actual remaining story points and highlight workload distribution across assignees.',
           status: 'pending',
           priority: 'low',
           type: 'story',
@@ -653,8 +653,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 111,
-          title: 'TF-111: Docker Multi-Stage Production Containerization',
-          description: 'Multi-stage Dockerfile construction for C++ Drogon compilation and minimal runtime image compression.',
+          title: 'TF-111: Zero-downtime release health probes and rollout checks',
+          description: 'Configure readiness probes and automated rollback thresholds across production deployments.',
           status: 'completed',
           priority: 'high',
           type: 'task',
@@ -664,8 +664,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 112,
-          title: 'TF-112: Export Board to CSV Format & Analytics Report',
-          description: 'Export Kanban board data to structured CSV format for Excel and Google Sheets analytics.',
+          title: 'TF-112: Structured CSV export for sprint stakeholder reports',
+          description: 'Export filtered sprint issues with keys, priorities, story points, and due dates in spreadsheet-ready CSV format.',
           status: 'pending',
           priority: 'low',
           type: 'task',
@@ -1650,23 +1650,23 @@ function generateAiFallbackResponse(summary) {
 
   let detail = `Implement comprehensive solution for "${topic}". Ensures high performance, proper error handling, thread safety, and seamless frontend-backend integration.`;
 
-  if (topic.toLowerCase().includes('database') || topic.toLowerCase().includes('db') || topic.toLowerCase().includes('postgres') || topic.toLowerCase().includes('sql') || topic.toLowerCase().includes('neon')) {
-    detail = `Implement robust database integration for "${topic}". Configures connection pooling, schema migration scripts, thread-safe queries, and SSL security for serverless Neon PostgreSQL.`;
-  } else if (topic.toLowerCase().includes('api') || topic.toLowerCase().includes('backend') || topic.toLowerCase().includes('drogon') || topic.toLowerCase().includes('server') || topic.toLowerCase().includes('endpoint')) {
-    detail = `Develop high-performance REST API endpoints for "${topic}" using C++17 Drogon framework. Implements non-blocking HTTP controllers, DTO validation, and structured JSON responses.`;
+  if (topic.toLowerCase().includes('database') || topic.toLowerCase().includes('db') || topic.toLowerCase().includes('postgres') || topic.toLowerCase().includes('sql')) {
+    detail = `Implement reliable database changes for "${topic}". Covers schema migrations, query indexing, connection pooling safeguards, and rollback verification.`;
+  } else if (topic.toLowerCase().includes('api') || topic.toLowerCase().includes('backend') || topic.toLowerCase().includes('server') || topic.toLowerCase().includes('endpoint')) {
+    detail = `Develop production API endpoints for "${topic}". Includes request validation, structured error handling, idempotency checks, and integration test coverage.`;
   } else if (topic.toLowerCase().includes('ui') || topic.toLowerCase().includes('frontend') || topic.toLowerCase().includes('design') || topic.toLowerCase().includes('css') || topic.toLowerCase().includes('page') || topic.toLowerCase().includes('board') || topic.toLowerCase().includes('nav')) {
     detail = `Enhance user interface component for "${topic}". Focuses on responsive layout, clean design system consistency, and predictable state updates.`;
   } else if (topic.toLowerCase().includes('auth') || topic.toLowerCase().includes('login') || topic.toLowerCase().includes('security') || topic.toLowerCase().includes('user') || topic.toLowerCase().includes('jwt')) {
-    detail = `Implement secure authentication and user context management for "${topic}". Includes JWT token validation, password hashing, and multi-tenant data isolation.`;
+    detail = `Implement secure authentication and access controls for "${topic}". Covers token validation, role checks, audit logging, and workspace isolation.`;
   }
 
   return `${detail}
 
 Sub-Tasks:
-1. Architecture & Data Schema Setup for ${topic}
-2. Core Handler Implementation in C++ Drogon Framework
-3. Unit & Integration Test Suite Verification
-4. Frontend Integration & UI Polish`;
+1. Define schema and technical requirements for ${topic}
+2. Implement core backend logic and validation
+3. Add automated unit and integration tests
+4. Connect frontend UI states and verify edge cases`;
 }
 
 /* CSV Exporter */
@@ -2210,8 +2210,7 @@ function setupEventListeners() {
       }
 
       document.getElementById('issuePriority').value = 'high';
-      const modelNote = lastAiModelMeta.source === 'openrouter' ? ` via ${lastAiModelMeta.model}` : '';
-      showToast(`Breakdown and sub-tasks generated${modelNote}`);
+      showToast('Breakdown and sub-tasks generated');
       pushNotification(`Drafted breakdown and sub-tasks for "${summary}"`);
     };
   }
@@ -2262,8 +2261,7 @@ function setupEventListeners() {
       renderSubtasks();
       document.getElementById('modalTitleText').textContent = 'Create Issue (AI Draft)';
       document.getElementById('issueModal').classList.remove('hidden');
-      const modelNote = lastAiModelMeta.source === 'openrouter' ? ` via ${lastAiModelMeta.model}` : '';
-      showToast(`Issue drafted${modelNote} — review and save`);
+      showToast('Issue drafted — review and save');
     };
   }
 

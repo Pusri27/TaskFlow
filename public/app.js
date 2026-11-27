@@ -156,9 +156,8 @@ let authToken = localStorage.getItem('jira_token') || null;
 let portalAuthMode = 'login'; // 'login' or 'register'
 let draggedIssueId = null;
 
-// Optional Free-Tier OpenRouter AI Configuration (never hardcode API keys in frontend)
-const OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-const OPENROUTER_FREE_MODEL = 'google/gemma-3-27b-it:free';
+// Server-side Free-Only OpenRouter AI Proxy (strict $0 :free models enforced in C++17 backend)
+let lastAiModelMeta = { source: 'fallback', model: 'local-fallback' };
 
 // Vector SVG Icon Definitions (Precision Light high-contrast palette)
 const SVG_ICONS = {
@@ -1623,31 +1622,26 @@ function addCommentItem() {
   broadcastNotificationToWorkspace(`${username} commented on TF-${currentIssueId}: "${content.slice(0,40)}"`);
 }
 
-/* AI Assistant API Integration (100% Free Tier: Optional OpenRouter :free + Built-in Copilot Engine) */
+/* AI Assistant API Integration (Server-Side OpenRouter Free-Only Proxy + Local Fallback) */
 async function callAiAssistantApi(promptText) {
-  const userApiKey = localStorage.getItem('taskflow_openrouter_key') || '';
-  if (userApiKey) {
-    try {
-      const res = await fetch(OPENROUTER_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${userApiKey}`
-        },
-        body: JSON.stringify({
-          model: OPENROUTER_FREE_MODEL,
-          messages: [{ role: 'user', content: promptText }]
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return data.choices[0].message.content;
+  try {
+    const res = await fetch(`${API_BASE}/ai/breakdown`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: promptText })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.source === 'openrouter' && data.content) {
+        lastAiModelMeta = { source: 'openrouter', model: data.model || 'openrouter/free' };
+        return data.content;
       }
-    } catch (err) {
-      console.warn('OpenRouter free API notice, using built-in smart Copilot engine:', err);
     }
+  } catch (err) {
+    console.warn('Server AI proxy notice, using local fallback:', err);
   }
 
+  lastAiModelMeta = { source: 'fallback', model: 'local-fallback' };
   return generateAiFallbackResponse(promptText);
 }
 
@@ -1661,7 +1655,7 @@ function generateAiFallbackResponse(summary) {
   } else if (topic.toLowerCase().includes('api') || topic.toLowerCase().includes('backend') || topic.toLowerCase().includes('drogon') || topic.toLowerCase().includes('server') || topic.toLowerCase().includes('endpoint')) {
     detail = `Develop high-performance REST API endpoints for "${topic}" using C++17 Drogon framework. Implements non-blocking HTTP controllers, DTO validation, and structured JSON responses.`;
   } else if (topic.toLowerCase().includes('ui') || topic.toLowerCase().includes('frontend') || topic.toLowerCase().includes('design') || topic.toLowerCase().includes('css') || topic.toLowerCase().includes('page') || topic.toLowerCase().includes('board') || topic.toLowerCase().includes('nav')) {
-    detail = `Enhance user interface component for "${topic}". Focuses on responsive layout, glassmorphism design system, smooth micro-animations, and dynamic real-time state updates.`;
+    detail = `Enhance user interface component for "${topic}". Focuses on responsive layout, clean design system consistency, and predictable state updates.`;
   } else if (topic.toLowerCase().includes('auth') || topic.toLowerCase().includes('login') || topic.toLowerCase().includes('security') || topic.toLowerCase().includes('user') || topic.toLowerCase().includes('jwt')) {
     detail = `Implement secure authentication and user context management for "${topic}". Includes JWT token validation, password hashing, and multi-tenant data isolation.`;
   }
@@ -2216,7 +2210,8 @@ function setupEventListeners() {
       }
 
       document.getElementById('issuePriority').value = 'high';
-      showToast('Breakdown and sub-tasks generated');
+      const modelNote = lastAiModelMeta.source === 'openrouter' ? ` via ${lastAiModelMeta.model}` : '';
+      showToast(`Breakdown and sub-tasks generated${modelNote}`);
       pushNotification(`Drafted breakdown and sub-tasks for "${summary}"`);
     };
   }
@@ -2267,7 +2262,8 @@ function setupEventListeners() {
       renderSubtasks();
       document.getElementById('modalTitleText').textContent = 'Create Issue (AI Draft)';
       document.getElementById('issueModal').classList.remove('hidden');
-      showToast('Issue drafted — review details and save');
+      const modelNote = lastAiModelMeta.source === 'openrouter' ? ` via ${lastAiModelMeta.model}` : '';
+      showToast(`Issue drafted${modelNote} — review and save`);
     };
   }
 

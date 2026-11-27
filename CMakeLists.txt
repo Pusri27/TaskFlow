@@ -16,6 +16,7 @@ add_executable(taskflow
     src/controllers/SubtaskController.cc
     src/controllers/CommentController.cc
     src/controllers/WorkspaceController.cc
+    src/controllers/AiController.cc
     src/middleware/CorsFilter.cc
     src/middleware/JwtFilter.cc
 )

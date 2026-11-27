@@ -49,6 +49,70 @@ function fillAuthDemoUser(username) {
   if (pwdInp && !pwdInp.value) pwdInp.value = 'password123';
 }
 
+// 1-Click Live Demo Workspace Entry (Real Neon PostgreSQL Auth)
+async function enterDemoWorkspace(triggerBtn) {
+  const originalText = triggerBtn ? triggerBtn.innerHTML : '';
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = 'Opening demo...';
+  }
+
+  const tryLoginOrRegister = async (username, password) => {
+    try {
+      let res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return { ok: true, token: data.token, username };
+      }
+
+      const regRes = await fetch(`${API_BASE}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      if (regRes.ok) {
+        res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          return { ok: true, token: data.token, username };
+        }
+      }
+    } catch (err) {}
+    return { ok: false };
+  };
+
+  let result = await tryLoginOrRegister('admin_lead', 'password123');
+  if (!result.ok) {
+    result = await tryLoginOrRegister('demo_lead', 'demo123456');
+  }
+
+  const finalUsername = result.ok ? result.username : 'demo_lead';
+  const finalToken = result.ok ? result.token : `demo_session_${Date.now()}`;
+
+  authToken = finalToken;
+  localStorage.setItem('jira_token', finalToken);
+  localStorage.setItem('jira_username', finalUsername);
+  localStorage.removeItem('taskflow_active_workspace');
+  activeWorkspaceOwner = null;
+  registerNewUserToDatabasePool(finalUsername);
+
+  if (triggerBtn) {
+    triggerBtn.disabled = false;
+    triggerBtn.innerHTML = originalText;
+  }
+
+  await checkAuthStatus();
+  showToast(`Opened live demo workspace (${finalUsername})`);
+}
+
 // Registered Database Accounts Pool — Persisted in Database & LocalStorage
 function getRegisteredDatabaseAccounts() {
   const defaultAccounts = ['admin_lead', 'maria_qa', 'alex_frontend', 'budi_backend', 'sarah_devops', 'developer_pro', 'john_architect', 'lead_dev'];
@@ -80,8 +144,8 @@ function registerNewUserToDatabasePool(username) {
 let projectMembers = [];
 
 let notifications = [
-  { id: 1, text: '🤖 AI Assistant workspace ready', time: 'Just now' },
-  { id: 2, text: '🛡️ Multi-Tenant User Data Isolation active', time: '1m ago' }
+  { id: 1, text: 'Workspace synced with C++17 Drogon API', time: 'Just now' },
+  { id: 2, text: 'Multi-tenant workspace isolation active', time: '1m ago' }
 ];
 
 let currentView = 'board'; // 'board', 'backlog', 'roadmap', 'calendar', or 'table'
@@ -96,14 +160,14 @@ let draggedIssueId = null;
 const OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const OPENROUTER_FREE_MODEL = 'google/gemma-3-27b-it:free';
 
-// Vector SVG Icon Definitions
+// Vector SVG Icon Definitions (Precision Light high-contrast palette)
 const SVG_ICONS = {
-  task: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#388bff" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>`,
-  story: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4edea3" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-  bug: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><path d="M8 2v4M16 2v4M9 11l-4-4M15 11l4-4M2 14h4M18 14h4M4 20l4-4M20 20l-4-4"/><rect x="7" y="7" width="10" height="13" rx="5"/></svg>`,
-  high: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>`,
-  medium: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
-  low: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>`
+  task: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>`,
+  story: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  bug: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M8 2v4M16 2v4M9 11l-4-4M15 11l4-4M2 14h4M18 14h4M4 20l4-4M20 20l-4-4"/><rect x="7" y="7" width="10" height="13" rx="5"/></svg>`,
+  high: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>`,
+  medium: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  low: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>`
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -263,9 +327,16 @@ async function renderWorkspaceSelector(username) {
     select.appendChild(opt);
   });
 
+  // Update visible trigger label
+  const selectedText = document.getElementById('workspaceDropdownSelectedText');
+  if (selectedText) {
+    selectedText.textContent = activeWorkspaceOwner
+      ? `Collaborative (${activeWorkspaceOwner})`
+      : `Personal (${currentDisplayName})`;
+  }
+
   // Render Custom Professional UI Dropdown Popover Items
   const popover = document.getElementById('workspaceDropdownMenu');
-  const selectedText = document.getElementById('workspaceDropdownSelectedText');
   const dropdownBtn = document.getElementById('workspaceDropdownBtn');
   const customDropdown = document.getElementById('workspaceCustomDropdown');
 
@@ -363,7 +434,7 @@ async function switchWorkspaceContext(targetOwner) {
     } catch(e) {}
 
     if (!isMember) {
-      showToast(`⚠️ Access Denied: You are not a member of ${targetOwner}'s workspace`, 'warning');
+      showToast(`Access denied: you are not a member of ${targetOwner}'s workspace`);
       activeWorkspaceOwner = null;
       localStorage.removeItem('taskflow_active_workspace');
       renderWorkspaceSelector(currentUser);
@@ -374,10 +445,16 @@ async function switchWorkspaceContext(targetOwner) {
     localStorage.setItem('taskflow_active_workspace', targetOwner);
     await fetchIssuesForActiveUser(targetOwner);
     await fetchProjectMembersForActiveUser(targetOwner);
-    showToast(`Switched to Collaborative Workspace (${targetOwner})`);
+    showToast(`Switched to ${targetOwner}'s workspace`);
   }
 
-  // Update visual breadcrumb header label
+  // Update visible switcher text and breadcrumb
+  const selectedText = document.getElementById('workspaceDropdownSelectedText');
+  if (selectedText) {
+    selectedText.textContent = activeWorkspaceOwner
+      ? `Collaborative (${activeWorkspaceOwner})`
+      : `Personal (${currentUser})`;
+  }
   const activeProjSpan = document.querySelector('.active-project');
   if (activeProjSpan) {
     activeProjSpan.textContent = activeWorkspaceOwner ? `TaskFlow (${activeWorkspaceOwner})` : `TaskFlow (${currentUser})`;
@@ -435,7 +512,7 @@ async function fetchIssuesForActiveUser(username) {
         localStorage.setItem(userIssuesKey, JSON.stringify(issues));
 
         // Purge leaked tasks
-        if (username !== 'admin_lead' && !activeWorkspaceOwner) {
+        if (username !== 'admin_lead' && username !== 'demo_lead' && !activeWorkspaceOwner) {
           issues = issues.filter(i => !(i.title && i.title.startsWith('TF-1')));
         }
         return;
@@ -453,16 +530,17 @@ async function fetchIssuesForActiveUser(username) {
     }
   }
 
-  // Purge any leaked admin_lead tasks (TF-101..TF-112) from non-admin accounts when in personal workspace
-  if (username !== 'admin_lead' && !activeWorkspaceOwner) {
+  // Purge any leaked demo tasks (TF-101..TF-112) from non-demo accounts when in personal workspace
+  const isDemoSeedAccount = (username === 'admin_lead' || username === 'demo_lead');
+  if (!isDemoSeedAccount && !activeWorkspaceOwner) {
     issues = issues.filter(i => !(i.title && i.title.startsWith('TF-1')));
   }
 
-  const isMissingAdminData = (username === 'admin_lead') && (!issues || issues.length === 0 || !issues.some(i => i.title && i.title.startsWith('TF-101')));
+  const isMissingAdminData = isDemoSeedAccount && (!issues || issues.length === 0 || !issues.some(i => i.title && i.title.startsWith('TF-101')));
   const needsInitialData = !issues || issues.length === 0 || isMissingAdminData;
 
   if (needsInitialData) {
-    if (username === 'admin_lead') {
+    if (isDemoSeedAccount) {
       issues = [
         {
           id: 101,
@@ -488,8 +566,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 103,
-          title: 'TF-103: Glassmorphic Dark Mode UI Dashboard Design',
-          description: 'Development of modern Single Page Application interface utilizing Vanilla CSS, Glassmorphism backdrop filters, and responsive layout.',
+          title: 'TF-103: Precision Light Workspace UI & Design System',
+          description: 'Implementation of a clean, high-density light workspace interface with Inter + JetBrains Mono typography and responsive views.',
           status: 'completed',
           priority: 'medium',
           type: 'story',
@@ -613,7 +691,7 @@ async function fetchIssuesForActiveUser(username) {
         {
           id: 202,
           title: 'QA-202: End-to-End Playwright E2E Browser Automation Suite',
-          description: 'Penyusunan 18 Playwright E2E browser automation test cases.',
+          description: 'Authoring 18 Playwright E2E browser automation test cases covering board, auth, and workspace isolation.',
           status: 'in_progress',
           priority: 'high',
           type: 'story',
@@ -624,7 +702,7 @@ async function fetchIssuesForActiveUser(username) {
         {
           id: 203,
           title: 'QA-203: Cross-Browser Mobile Responsive Viewport Testing',
-          description: 'Pengujian visual dashboard pada layar mobile, tablet, dan desktop viewport.',
+          description: 'Visual verification of workspace dashboards across mobile, tablet, and desktop viewports.',
           status: 'pending',
           priority: 'medium',
           type: 'task',
@@ -637,8 +715,8 @@ async function fetchIssuesForActiveUser(username) {
       issues = [
         {
           id: 301,
-          title: 'FE-301: Glassmorphism Navbar & Dropdown Shadow Polish',
-          description: 'Refactoring stylesheet CSS backdrop-filter dan modal transition speed.',
+          title: 'FE-301: Navigation Bar & Dropdown Elevation Polish',
+          description: 'Refactoring stylesheet surface tokens, border contrast, and modal transition timings.',
           status: 'completed',
           priority: 'medium',
           type: 'story',
@@ -648,8 +726,8 @@ async function fetchIssuesForActiveUser(username) {
         },
         {
           id: 302,
-          title: 'FE-302: Optimasi Render Performance Kanban Card Component',
-          description: 'Peningkatan kecepatan render kartu isu dan event listener drag-drop.',
+          title: 'FE-302: Optimize Kanban Card Render Performance',
+          description: 'Improving board card rendering speed and drag-and-drop event listener throughput.',
           status: 'in_progress',
           priority: 'high',
           type: 'task',
@@ -755,12 +833,12 @@ function renderJiraBoard() {
     const iconSvg = getIssueTypeSvg(issue.type);
     const pts = issue.points || 3;
     const label = issue.label || 'Backend';
-    const blockedBadge = issue.blocked_by ? `<span class="blocked-badge">🔒 Blocked: ${issue.blocked_by}</span>` : '';
+    const blockedBadge = issue.blocked_by ? `<span class="blocked-badge">Blocked: ${escapeHtml(issue.blocked_by)}</span>` : '';
 
     card.innerHTML = `
       <div class="jira-card-summary">${escapeHtml(issue.title)}</div>
-      <div>
-        <span class="label-tag tag-${label.toLowerCase()}">${label}</span>
+      <div class="card-tags-row">
+        <span class="label-tag tag-${label.toLowerCase()}">${escapeHtml(label)}</span>
         ${blockedBadge}
       </div>
       <div class="jira-card-footer">
@@ -773,7 +851,7 @@ function renderJiraBoard() {
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span class="story-points-badge">${pts} pts</span>
-          <div class="card-assignee-avatar" style="${issue.assignee ? 'background: #579dff; color:#fff;' : 'background: rgba(255,255,255,0.1); color: var(--text-subdued);'}" title="Assignee: ${escapeHtml(issue.assignee || 'Unassigned')}">
+          <div class="card-assignee-avatar ${issue.assignee ? 'assigned' : 'unassigned'}" title="Assignee: ${escapeHtml(issue.assignee || 'Unassigned')}">
             ${issue.assignee ? escapeHtml(issue.assignee.charAt(0).toUpperCase()) : '?'}
           </div>
         </div>
@@ -845,14 +923,16 @@ function renderJiraRoadmapView() {
     const percent = issue.status === 'completed' ? 100 : (issue.status === 'in_progress' ? 60 : 20);
     const label = issue.label || 'Backend';
 
+    const barVariant = issue.status === 'completed' ? 'bar-done' : (issue.status === 'pending' ? 'bar-todo' : '');
+
     row.innerHTML = `
       <div class="roadmap-info">
         <h4>TF-${issue.id}: ${escapeHtml(issue.title)}</h4>
-        <span class="label-tag tag-${label.toLowerCase()}">${label}</span>
+        <span class="label-tag tag-${label.toLowerCase()}">${escapeHtml(label)}</span>
       </div>
       <div class="roadmap-bar-container">
-        <div class="roadmap-bar" style="width: ${percent}%;">
-          ${percent}% — ${formatStatus(issue.status)}
+        <div class="roadmap-bar ${barVariant}" style="width: ${percent}%;">
+          ${percent}% · ${formatStatus(issue.status)}
         </div>
       </div>
     `;
@@ -901,21 +981,19 @@ function renderJiraCalendarView() {
   for (let i = 0; i < firstDayOfWeek; i++) {
     const empty = document.createElement('div');
     empty.className = 'calendar-day-cell calendar-day-empty';
-    empty.style.cssText = 'background:transparent; border:1px solid rgba(255,255,255,0.03);';
     grid.appendChild(empty);
   }
 
   for (let day = 1; day <= daysInMonth; day++) {
     const cell = document.createElement('div');
     cell.className = 'calendar-day-cell';
-    cell.style.cssText = 'overflow:hidden; min-height:64px; max-height:120px; display:flex; flex-direction:column; gap:2px; cursor:pointer;';
 
     const monthStr = String(calendarMonth + 1).padStart(2, '0');
     const dayStr = String(day).padStart(2, '0');
     const cellDateStr = `${calendarYear}-${monthStr}-${dayStr}`;
 
     const isToday = (day === new Date().getDate() && calendarMonth === new Date().getMonth() && calendarYear === new Date().getFullYear());
-    cell.innerHTML = `<div class="day-number" style="${isToday ? 'background:#579dff; color:#fff; border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:0.75rem;' : ''}">${day}</div>`;
+    cell.innerHTML = `<div class="day-number ${isToday ? 'is-today' : ''}">${day}</div>`;
 
     // Drag & Drop listeners on Calendar Date Cells
     cell.ondragover = (e) => {
@@ -978,7 +1056,7 @@ async function handleCalendarDrop(e, targetDateStr) {
 
   renderView();
   showToast(`Task TF-${issue.id} due date rescheduled to ${targetDateStr}`);
-  broadcastNotificationToWorkspace(`📅 ${currentUser} rescheduled TF-${issue.id} to ${targetDateStr}`);
+  broadcastNotificationToWorkspace(`${currentUser} rescheduled TF-${issue.id} to ${targetDateStr}`);
 
   try {
     const headers = { 'Content-Type': 'application/json' };
@@ -1025,25 +1103,25 @@ function renderBurndownChart() {
   if (!box) return;
   box.innerHTML = `
     <svg width="100%" height="100%" viewBox="0 0 500 180" preserveAspectRatio="none">
-      <line x1="40" y1="20" x2="480" y2="20" stroke="#323940" stroke-width="1"/>
-      <line x1="40" y1="60" x2="480" y2="60" stroke="#323940" stroke-width="1"/>
-      <line x1="40" y1="100" x2="480" y2="100" stroke="#323940" stroke-width="1"/>
-      <line x1="40" y1="140" x2="480" y2="140" stroke="#323940" stroke-width="1"/>
+      <line x1="40" y1="20" x2="480" y2="20" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="40" y1="60" x2="480" y2="60" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="40" y1="100" x2="480" y2="100" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="40" y1="140" x2="480" y2="140" stroke="#E5E7EB" stroke-width="1"/>
 
-      <line x1="40" y1="20" x2="480" y2="140" stroke="#8c9bab" stroke-width="2" stroke-dasharray="5,5"/>
-      <polyline points="40,20 120,35 220,50 320,95 480,140" fill="none" stroke="#579dff" stroke-width="3"/>
-      
-      <circle cx="40" cy="20" r="4" fill="#579dff"/>
-      <circle cx="120" cy="35" r="4" fill="#579dff"/>
-      <circle cx="220" cy="50" r="4" fill="#579dff"/>
-      <circle cx="320" cy="95" r="4" fill="#579dff"/>
-      <circle cx="480" cy="140" r="4" fill="#4edea3"/>
+      <line x1="40" y1="20" x2="480" y2="140" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="5,5"/>
+      <polyline points="40,20 120,35 220,50 320,95 480,140" fill="none" stroke="#2563EB" stroke-width="2.6"/>
 
-      <text x="10" y="25" fill="#8c9bab" font-size="10">20 pts</text>
-      <text x="10" y="145" fill="#8c9bab" font-size="10">0 pts</text>
-      <text x="40" y="165" fill="#8c9bab" font-size="10">Day 1</text>
-      <text x="240" y="165" fill="#8c9bab" font-size="10">Day 7</text>
-      <text x="450" y="165" fill="#8c9bab" font-size="10">Day 14</text>
+      <circle cx="40" cy="20" r="4" fill="#2563EB"/>
+      <circle cx="120" cy="35" r="4" fill="#2563EB"/>
+      <circle cx="220" cy="50" r="4" fill="#2563EB"/>
+      <circle cx="320" cy="95" r="4" fill="#2563EB"/>
+      <circle cx="480" cy="140" r="4" fill="#059669"/>
+
+      <text x="6" y="24" fill="#6B7280" font-size="10">20 pts</text>
+      <text x="10" y="144" fill="#6B7280" font-size="10">0 pts</text>
+      <text x="40" y="166" fill="#6B7280" font-size="10">Day 1</text>
+      <text x="240" y="166" fill="#6B7280" font-size="10">Day 7</text>
+      <text x="448" y="166" fill="#6B7280" font-size="10">Day 14</text>
     </svg>
   `;
 }
@@ -1080,11 +1158,11 @@ function renderProjectMemberList() {
   const badge = document.getElementById('workspaceTypeBadge');
   if (badge) {
     if (projectMembers.length <= 1) {
-      badge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private Workspace';
-      badge.style.color = '#8c9bab';
+      badge.textContent = 'Private Workspace';
+      badge.style.color = 'var(--text-subdued)';
     } else {
-      badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Collaborative Workspace (${projectMembers.length} Members)`;
-      badge.style.color = '#579dff';
+      badge.textContent = `Team Workspace (${projectMembers.length})`;
+      badge.style.color = 'var(--accent)';
     }
   }
 
@@ -1098,21 +1176,20 @@ function renderProjectMemberList() {
 
   projectMembers.forEach((m, idx) => {
     const item = document.createElement('div');
-    item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; background:#22272b; padding:8px 12px; border-radius:4px; font-size:0.85rem;';
-    
+    item.className = 'member-row';
+
     let actionBtnHtml = '';
 
     if (m.role === 'Project Owner') {
-      actionBtnHtml = `<span style="font-size:0.75rem; color:var(--jira-blue); font-weight:600;">👑 Project Owner</span>`;
+      actionBtnHtml = `<span class="member-owner-pill">Owner</span>`;
     } else {
-      // ONLY the workspace owner can remove/kick members!
-      const removeBtn = isOwnerOfActiveWorkspace ? `<button onclick="removeProjectMember(${idx})" class="btn-text-sm" style="color:#f87171; font-weight:600; cursor:pointer;" title="Remove Member">Remove</button>` : '';
+      const removeBtn = isOwnerOfActiveWorkspace ? `<button type="button" onclick="removeProjectMember(${idx})" class="btn-text-sm" style="color:#DC2626; font-weight:600;" title="Remove Member">Remove</button>` : '';
       const isMe = m.username.toLowerCase().startsWith(currentUser.toLowerCase());
-      const leaveBtn = isMe ? `<button onclick="leaveProjectWorkspace()" class="btn-text-sm" style="color:#facc15; font-weight:600; cursor:pointer;">Leave Project</button>` : '';
+      const leaveBtn = isMe ? `<button type="button" onclick="leaveProjectWorkspace()" class="btn-text-sm" style="color:#B45309; font-weight:600;">Leave</button>` : '';
 
       actionBtnHtml = `
         <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:0.75rem; color:var(--text-subdued);">${m.role}</span>
+          <span style="font-size:0.75rem; color:var(--text-subdued);">${escapeHtml(m.role)}</span>
           ${removeBtn}
           ${leaveBtn}
         </div>
@@ -1121,7 +1198,7 @@ function renderProjectMemberList() {
 
     item.innerHTML = `
       <div style="display:flex; align-items:center; gap:8px;">
-        <div class="avatar-circle" style="width:24px; height:24px; font-size:0.75rem;">${m.avatar}</div>
+        <div class="avatar-circle" style="width:24px; height:24px; font-size:0.72rem;">${escapeHtml(m.avatar)}</div>
         <strong>${escapeHtml(m.username)}</strong>
       </div>
       ${actionBtnHtml}
@@ -1157,9 +1234,9 @@ async function removeProjectMember(idx) {
 
   renderProjectMemberList();
   renderWorkspaceSelector(currentUser);
-  showToast(`Removed ${memberUsername} from project workspace`);
-  pushNotification(`🚫 Project Owner removed ${memberUsername} from workspace`, currentUser);
-  pushNotification(`🚫 You were removed from ${targetOwner}'s project workspace`, memberUsername);
+  showToast(`Removed ${memberUsername} from workspace`);
+  pushNotification(`Owner removed ${memberUsername} from workspace`, currentUser);
+  pushNotification(`You were removed from ${targetOwner}'s workspace`, memberUsername);
 }
 
 // MEMBER LEAVES PROJECT WORKSPACE THEMSELVES
@@ -1183,9 +1260,9 @@ async function leaveProjectWorkspace() {
   const modal = document.getElementById('inviteTeamModal');
   if (modal) modal.classList.add('hidden');
 
-  showToast(`You have left ${targetOwner}'s project workspace`);
-  pushNotification(`🚪 User ${currentUser} left ${targetOwner}'s workspace`, targetOwner);
-  pushNotification(`🚪 You left ${targetOwner}'s project workspace`, currentUser);
+  showToast(`You left ${targetOwner}'s workspace`);
+  pushNotification(`${currentUser} left ${targetOwner}'s workspace`, targetOwner);
+  pushNotification(`You left ${targetOwner}'s workspace`, currentUser);
 
   // Auto-switch back to Personal Workspace
   await switchWorkspaceContext('personal');
@@ -1197,7 +1274,7 @@ function createBacklogRow(issue) {
   const iconSvg = getIssueTypeSvg(issue.type);
   const prioritySvg = getPrioritySvg(issue.priority);
   const pts = issue.points || 3;
-  const blockedBadge = issue.blocked_by ? `<span class="blocked-badge">🔒 Blocked</span>` : '';
+  const blockedBadge = issue.blocked_by ? `<span class="blocked-badge">Blocked: ${escapeHtml(issue.blocked_by)}</span>` : '';
 
   row.innerHTML = `
     <div class="backlog-left">
@@ -1242,8 +1319,8 @@ function loadNotificationsForActiveUser(username) {
     }
   } else {
     notifications = [
-      { id: Date.now() - 60000, text: `🤖 Welcome to TaskFlow OS, ${currentUser}!`, timestamp: Date.now() - 60000, read: false },
-      { id: Date.now() - 120000, text: '🛡️ Multi-Tenant User Data Isolation active', timestamp: Date.now() - 120000, read: true }
+      { id: Date.now() - 60000, text: `Welcome to TaskFlow, ${currentUser}`, timestamp: Date.now() - 60000, read: false },
+      { id: Date.now() - 120000, text: 'Multi-tenant workspace isolation active', timestamp: Date.now() - 120000, read: true }
     ];
     saveNotificationsForActiveUser(currentUser);
   }
@@ -1304,25 +1381,23 @@ function renderNotifications() {
   const unreadCount = notifications.filter(n => !n.read).length;
   badge.textContent = unreadCount;
   if (unreadCount > 0) {
-    badge.style.display = 'inline-block';
-    badge.style.background = '#f87171';
+    badge.style.display = 'inline-flex';
   } else {
     badge.style.display = 'none';
   }
 
   list.innerHTML = '';
   if (notifications.length === 0) {
-    list.innerHTML = '<div style="font-size:0.78rem; color:var(--text-subdued); padding:10px; text-align:center;">No unread notifications</div>';
+    list.innerHTML = '<div style="font-size:0.78rem; color:var(--text-subdued); padding:10px; text-align:center;">No notifications</div>';
     return;
   }
 
   notifications.slice(0, 15).forEach(n => {
     const item = document.createElement('div');
-    item.className = 'notif-item';
-    item.style.cssText = `padding: 10px 12px; border-bottom: 1px solid var(--border-color); ${!n.read ? 'background: rgba(87, 157, 255, 0.08);' : ''}`;
+    item.className = `notif-item${!n.read ? ' unread' : ''}`;
     item.innerHTML = `
-      <div style="font-size:0.8rem; color:var(--text-main); font-weight:${!n.read ? '600' : '400'}; line-height:1.3;">${escapeHtml(n.text)}</div>
-      <div style="font-size:0.68rem; color:var(--text-subdued); margin-top:3px;">${formatRelativeTime(n.timestamp)}</div>
+      <div class="notif-item-text">${escapeHtml(n.text)}</div>
+      <div class="notif-item-time">${formatRelativeTime(n.timestamp)}</div>
     `;
     list.appendChild(item);
   });
@@ -1341,6 +1416,13 @@ function handleDragOver(e) {
   col.classList.add('drag-over');
 }
 
+function handleDragLeave(e) {
+  const col = e.currentTarget;
+  if (col && !col.contains(e.relatedTarget)) {
+    col.classList.remove('drag-over');
+  }
+}
+
 async function handleDrop(e, targetStatus) {
   e.preventDefault();
   document.querySelectorAll('.jira-column').forEach(c => c.classList.remove('drag-over'));
@@ -1356,7 +1438,7 @@ async function handleDrop(e, targetStatus) {
 
   renderView();
   showToast(`Issue TF-${issue.id} moved to ${formatStatus(targetStatus)}`);
-  broadcastNotificationToWorkspace(`🔀 ${currentUser} moved TF-${issue.id} to ${formatStatus(targetStatus)}`);
+  broadcastNotificationToWorkspace(`${currentUser} moved TF-${issue.id} to ${formatStatus(targetStatus)}`);
 
   try {
     const headers = { 'Content-Type': 'application/json' };
@@ -1443,8 +1525,8 @@ function renderSubtasks() {
       currentIssue.status = 'completed';
       saveUserIssuesToState(currentUser);
       document.getElementById('issueStatus').value = 'completed';
-      showToast(`⚡ Automation: Issue TF-${currentIssue.id} auto-moved to DONE (Checklist 100%)!`);
-      pushNotification(`⚡ Automation: TF-${currentIssue.id} auto-moved to DONE!`);
+      showToast(`Automation: TF-${currentIssue.id} moved to DONE (checklist 100%)`);
+      pushNotification(`Automation: TF-${currentIssue.id} moved to DONE`);
       renderView();
     }
   }
@@ -1471,7 +1553,7 @@ function addSubtaskItem() {
 
   if (currentIssueId) {
     saveSubtasksForIssue(currentIssueId);
-    pushNotification(`📋 Sub-task added: "${title}"`);
+    pushNotification(`Sub-task added: "${title}"`);
   }
 
   renderSubtasks();
@@ -1527,14 +1609,14 @@ function addCommentItem() {
 
   const username = localStorage.getItem('jira_username') || 'User';
   const now = new Date();
-  const timeStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+  const timeStr = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short' }) + ' ' +
                   now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const newComment = { id: Date.now(), username, content, created_at: timeStr };
   activeComments.push(newComment);
   localStorage.setItem(`taskflow_comments_${currentIssueId}`, JSON.stringify(activeComments));
   renderComments();
   input.value = '';
-  broadcastNotificationToWorkspace(`💬 ${username} commented on TF-${currentIssueId}: "${content.slice(0,40)}..."`);
+  broadcastNotificationToWorkspace(`${username} commented on TF-${currentIssueId}: "${content.slice(0,40)}"`);
 }
 
 /* AI Assistant API Integration (100% Free Tier: Optional OpenRouter :free + Built-in Copilot Engine) */
@@ -1643,7 +1725,33 @@ function setupEventListeners() {
   const inviteUsernameInput = document.getElementById('inviteUsername');
   const inviteSearchDropdown = document.getElementById('inviteSearchDropdown');
 
-  const openInvite = () => {
+  const inviteLinkInput = document.getElementById('inviteLinkInput');
+  if (inviteLinkInput && window.location && window.location.origin) {
+    inviteLinkInput.value = `${window.location.origin}/?invite=TF-PROJECT-JOIN-99182`;
+  }
+
+  // Mobile sidebar drawer toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const jiraSidebar = document.getElementById('jiraSidebar');
+  const mobileSidebarBackdrop = document.getElementById('mobileSidebarBackdrop');
+  const closeMobileSidebar = () => {
+    if (jiraSidebar) jiraSidebar.classList.remove('mobile-open');
+    if (mobileSidebarBackdrop) mobileSidebarBackdrop.classList.add('hidden');
+  };
+  if (mobileMenuBtn && jiraSidebar) {
+    mobileMenuBtn.onclick = () => {
+      const opening = !jiraSidebar.classList.contains('mobile-open');
+      jiraSidebar.classList.toggle('mobile-open', opening);
+      if (mobileSidebarBackdrop) mobileSidebarBackdrop.classList.toggle('hidden', !opening);
+    };
+  }
+  if (mobileSidebarBackdrop) {
+    mobileSidebarBackdrop.onclick = closeMobileSidebar;
+  }
+
+  const openInvite = (e) => {
+    if (e) e.preventDefault();
+    closeMobileSidebar();
     renderProjectMemberList();
     if (inviteSearchDropdown) inviteSearchDropdown.classList.add('hidden');
     inviteTeamModal.classList.remove('hidden');
@@ -1686,7 +1794,7 @@ function setupEventListeners() {
           inviteSearchDropdown.appendChild(item);
         });
       } else {
-        inviteSearchDropdown.innerHTML = `<div class="invite-no-match">⚠️ User "${escapeHtml(query)}" not found in TaskFlow database. Only registered accounts can be invited.</div>`;
+        inviteSearchDropdown.innerHTML = `<div class="invite-no-match">User "${escapeHtml(query)}" not found. Only registered accounts can be invited.</div>`;
       }
       inviteSearchDropdown.classList.remove('hidden');
     };
@@ -1698,7 +1806,7 @@ function setupEventListeners() {
     copyInviteLinkBtn.onclick = () => {
       const linkInput = document.getElementById('inviteLinkInput');
       navigator.clipboard.writeText(linkInput.value);
-      showToast('Project Invite Link copied to clipboard!');
+      showToast('Invite link copied to clipboard');
     };
   }
 
@@ -1712,13 +1820,13 @@ function setupEventListeners() {
       const registeredList = getRegisteredDatabaseAccounts();
       const isRegistered = registeredList.some(acc => acc.toLowerCase() === uname.toLowerCase());
       if (!isRegistered) {
-        showToast(`⚠️ Cannot invite "${uname}". User is not registered in TaskFlow database.`);
+        showToast(`Cannot invite "${uname}" — account not registered`);
         return;
       }
 
       const alreadyIn = projectMembers.some(m => m.username.toLowerCase().startsWith(uname.toLowerCase()));
       if (alreadyIn) {
-        showToast(`User "${uname}" is already a member of this project.`);
+        showToast(`"${uname}" is already a workspace member`);
         return;
       }
 
@@ -1746,13 +1854,13 @@ function setupEventListeners() {
       renderWorkspaceSelector(currentUser);
       inviteUsernameInput.value = '';
       if (inviteSearchDropdown) inviteSearchDropdown.classList.add('hidden');
-      showToast(`Invited ${uname} to workspace!`);
-      pushNotification(`👥 Invited ${uname} to Project Workspace`, currentUser);
-      pushNotification(`👥 You were invited to ${currentUser}'s Project Workspace`, uname);
+      showToast(`Invited ${uname} to workspace`);
+      pushNotification(`Invited ${uname} to workspace`, currentUser);
+      pushNotification(`You were invited to ${currentUser}'s workspace`, uname);
     };
   }
 
-  // Landing Page Buttons Trigger Auth Portal Modal
+  // Landing Page Buttons Trigger Auth Portal Modal or 1-Click Demo
   const openAuthPortalModal = (mode = 'login') => {
     const authPortal = document.getElementById('authPortal');
     const tabLoginBtn = document.getElementById('tabLoginBtn');
@@ -1777,23 +1885,29 @@ function setupEventListeners() {
   const landingSignupBtn = document.getElementById('landingSignupBtn');
   const heroGetStartedBtn = document.getElementById('heroGetStartedBtn');
   const footerSignupBtn = document.getElementById('footerSignupBtn');
+  const heroDemoBtn = document.getElementById('heroDemoBtn');
+  const footerDemoBtn = document.getElementById('footerDemoBtn');
+  const authQuickDemoBtn = document.getElementById('authQuickDemoBtn');
 
   if (landingLoginBtn) landingLoginBtn.onclick = () => openAuthPortalModal('login');
   if (landingSignupBtn) landingSignupBtn.onclick = () => openAuthPortalModal('register');
   if (heroGetStartedBtn) heroGetStartedBtn.onclick = () => openAuthPortalModal('register');
   if (footerSignupBtn) footerSignupBtn.onclick = () => openAuthPortalModal('register');
+  if (heroDemoBtn) heroDemoBtn.onclick = () => enterDemoWorkspace(heroDemoBtn);
+  if (footerDemoBtn) footerDemoBtn.onclick = () => enterDemoWorkspace(footerDemoBtn);
+  if (authQuickDemoBtn) authQuickDemoBtn.onclick = () => enterDemoWorkspace(authQuickDemoBtn);
 
-  // Mandatory Glassmorphism Auth Portal Tabs & Submissions
+  // Auth Portal Tabs & Submissions
   const tabLoginBtn = document.getElementById('tabLoginBtn');
   const tabRegisterBtn = document.getElementById('tabRegisterBtn');
-  const portalSubmitBtn = document.getElementById('portalSubmitBtn');
+  const portalSubmitBtnText = document.getElementById('portalSubmitBtnText');
   const portalAuthError = document.getElementById('portalAuthError');
 
   tabLoginBtn.onclick = () => {
     portalAuthMode = 'login';
     tabLoginBtn.classList.add('active');
     tabRegisterBtn.classList.remove('active');
-    portalSubmitBtn.textContent = 'Log In to Workspace';
+    if (portalSubmitBtnText) portalSubmitBtnText.textContent = 'Sign in to workspace';
     portalAuthError.classList.add('hidden');
   };
 
@@ -1801,7 +1915,7 @@ function setupEventListeners() {
     portalAuthMode = 'register';
     tabRegisterBtn.classList.add('active');
     tabLoginBtn.classList.remove('active');
-    portalSubmitBtn.textContent = 'Create TaskFlow Account';
+    if (portalSubmitBtnText) portalSubmitBtnText.textContent = 'Create account';
     portalAuthError.classList.add('hidden');
   };
 
@@ -1880,111 +1994,54 @@ function setupEventListeners() {
   const pageTitleHeading = document.getElementById('pageTitleHeading');
   const currentViewName = document.getElementById('currentViewName');
 
+  const setActiveView = (viewKey, navEl, viewEl, title, crumb) => {
+    currentView = viewKey;
+    [navBoard, navBacklog, navRoadmap, navCalendar, navTable].forEach(el => {
+      if (el) el.classList.remove('active');
+    });
+    [jiraBoardView, jiraBacklogView, jiraRoadmapView, jiraCalendarView, jiraTableView].forEach(el => {
+      if (el) el.classList.add('hidden');
+    });
+    if (navEl) navEl.classList.add('active');
+    if (viewEl) viewEl.classList.remove('hidden');
+    if (pageTitleHeading) pageTitleHeading.textContent = title;
+    if (currentViewName) currentViewName.textContent = crumb;
+    closeMobileSidebar();
+    renderView();
+  };
+
   if (navBoard) {
     navBoard.onclick = (e) => {
       e.preventDefault();
-      currentView = 'board';
-      navBoard.classList.add('active');
-      navBacklog.classList.remove('active');
-      navRoadmap.classList.remove('active');
-      navCalendar.classList.remove('active');
-      navTable.classList.remove('active');
-
-      jiraBoardView.classList.remove('hidden');
-      jiraBacklogView.classList.add('hidden');
-      jiraRoadmapView.classList.add('hidden');
-      jiraCalendarView.classList.add('hidden');
-      jiraTableView.classList.add('hidden');
-
-      pageTitleHeading.innerHTML = `TF Board <span class="dnd-badge">Drag & Drop Enabled</span>`;
-      currentViewName.textContent = 'TF Board';
-      renderView();
+      setActiveView('board', navBoard, jiraBoardView, 'Sprint Board', 'Board');
     };
   }
 
   if (navBacklog) {
     navBacklog.onclick = (e) => {
       e.preventDefault();
-      currentView = 'backlog';
-      navBacklog.classList.add('active');
-      navBoard.classList.remove('active');
-      navRoadmap.classList.remove('active');
-      navCalendar.classList.remove('active');
-      navTable.classList.remove('active');
-
-      jiraBacklogView.classList.remove('hidden');
-      jiraBoardView.classList.add('hidden');
-      jiraRoadmapView.classList.add('hidden');
-      jiraCalendarView.classList.add('hidden');
-      jiraTableView.classList.add('hidden');
-
-      pageTitleHeading.innerHTML = `Backlog & Sprint Planning`;
-      currentViewName.textContent = 'Backlog';
-      renderView();
+      setActiveView('backlog', navBacklog, jiraBacklogView, 'Backlog & Sprint Planning', 'Backlog');
     };
   }
 
   if (navRoadmap) {
     navRoadmap.onclick = (e) => {
       e.preventDefault();
-      currentView = 'roadmap';
-      navRoadmap.classList.add('active');
-      navBoard.classList.remove('active');
-      navCalendar.classList.remove('active');
-      navTable.classList.remove('active');
-
-      jiraRoadmapView.classList.remove('hidden');
-      jiraBoardView.classList.add('hidden');
-      jiraBacklogView.classList.add('hidden');
-      jiraCalendarView.classList.add('hidden');
-      jiraTableView.classList.add('hidden');
-
-      pageTitleHeading.innerHTML = `Product Roadmap & Gantt Timeline`;
-      currentViewName.textContent = 'Roadmap';
-      renderView();
+      setActiveView('roadmap', navRoadmap, jiraRoadmapView, 'Product Roadmap', 'Roadmap');
     };
   }
 
   if (navCalendar) {
     navCalendar.onclick = (e) => {
       e.preventDefault();
-      currentView = 'calendar';
-      navCalendar.classList.add('active');
-      navBoard.classList.remove('active');
-      navRoadmap.classList.remove('active');
-      navTable.classList.remove('active');
-
-      jiraCalendarView.classList.remove('hidden');
-      jiraBoardView.classList.add('hidden');
-      jiraBacklogView.classList.add('hidden');
-      jiraRoadmapView.classList.add('hidden');
-      jiraTableView.classList.add('hidden');
-
-      pageTitleHeading.innerHTML = `Calendar Schedule & Due Dates`;
-      currentViewName.textContent = 'Calendar';
-      renderView();
+      setActiveView('calendar', navCalendar, jiraCalendarView, 'Calendar Schedule', 'Calendar');
     };
   }
 
   if (navTable) {
     navTable.onclick = (e) => {
       e.preventDefault();
-      currentView = 'table';
-      navTable.classList.add('active');
-      navBoard.classList.remove('active');
-      navBacklog.classList.remove('active');
-      navRoadmap.classList.remove('active');
-      navCalendar.classList.remove('active');
-
-      jiraTableView.classList.remove('hidden');
-      jiraBoardView.classList.add('hidden');
-      jiraBacklogView.classList.add('hidden');
-      jiraRoadmapView.classList.add('hidden');
-      jiraCalendarView.classList.add('hidden');
-
-      pageTitleHeading.innerHTML = `Compact Spreadsheet Table View`;
-      currentViewName.textContent = 'Spreadsheet View';
-      renderView();
+      setActiveView('table', navTable, jiraTableView, 'Issue Table', 'Table');
     };
   }
 
@@ -2024,8 +2081,8 @@ function setupEventListeners() {
       const points = estimateStoryPointsWithAi(summary, desc);
       document.getElementById('issuePoints').value = points;
 
-      const labels = { 1: 'Small Task (1pt)', 2: 'Medium Task (2pts)', 3: 'Standard Feature (3pts)', 5: 'Complex System (5pts)', 8: 'Epic Infrastructure (8pts)' };
-      showToast(`🤖 AI Estimated Complexity: ${labels[points] || points + ' pts'}`);
+      const labels = { 1: 'Small (1 pt)', 2: 'Medium (2 pts)', 3: 'Standard (3 pts)', 5: 'Complex (5 pts)', 8: 'Epic (8 pts)' };
+      showToast(`Estimated complexity: ${labels[points] || points + ' pts'}`);
     };
   }
 
@@ -2033,13 +2090,7 @@ function setupEventListeners() {
   const createIssueBtn = document.getElementById('createIssueBtn');
   if (createIssueBtn) {
     createIssueBtn.onclick = () => {
-      currentIssueId = null;
-      document.getElementById('issueForm').reset();
-      document.getElementById('issueId').value = '';
-      document.getElementById('modalTitleText').textContent = 'Create Issue';
-      document.getElementById('subtasksSection').classList.add('hidden');
-      document.getElementById('commentsSection').classList.add('hidden');
-      document.getElementById('issueModal').classList.remove('hidden');
+      openCreateModalWithStatus('pending');
     };
   }
 
@@ -2082,8 +2133,8 @@ function setupEventListeners() {
       const assigneeSelect = document.getElementById('issueAssignee');
       if (assigneeSelect) {
         assigneeSelect.value = currentUser;
-        showToast(`🙋 Task assigned to ${currentUser}`);
-        broadcastNotificationToWorkspace(`🙋 ${currentUser} assigned TF-${currentIssueId || 'task'} to themselves`);
+        showToast(`Assigned to ${currentUser}`);
+        broadcastNotificationToWorkspace(`${currentUser} assigned TF-${currentIssueId || 'issue'} to themselves`);
       }
     };
   }
@@ -2110,7 +2161,9 @@ function setupEventListeners() {
   // Analytics & Burndown Chart Modal
   const openAnalyticsBtn = document.getElementById('openAnalyticsBtn');
   if (openAnalyticsBtn) {
-    openAnalyticsBtn.onclick = () => {
+    openAnalyticsBtn.onclick = (e) => {
+      e.preventDefault();
+      closeMobileSidebar();
       const total = issues.length;
       const done = issues.filter(i => i.status === 'completed').length;
       const rate = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -2135,12 +2188,12 @@ function setupEventListeners() {
     aiGenerateBtn.onclick = async () => {
       const summary = document.getElementById('issueSummary').value;
       if (!summary) {
-        showToast('Please fill in Summary first for AI Breakdown');
+        showToast('Enter an issue summary first');
         return;
       }
 
       const descField = document.getElementById('issueDescription');
-      showAiPreview('🤖 AI Assistant is analyzing task and generating breakdown...');
+      showAiPreview('Drafting task specification and sub-tasks...');
 
       const aiResponse = await callAiAssistantApi(summary);
       const { cleanDescription, extractedSubtasks } = extractSubtasksFromAiResponse(aiResponse);
@@ -2159,8 +2212,8 @@ function setupEventListeners() {
       }
 
       document.getElementById('issuePriority').value = 'high';
-      showToast('✨ AI Breakdown & Sub-Tasks generated!');
-      pushNotification(`🤖 AI Assistant created task breakdown & sub-tasks for "${summary}"`);
+      showToast('Breakdown and sub-tasks generated');
+      pushNotification(`Drafted breakdown and sub-tasks for "${summary}"`);
     };
   }
 
@@ -2208,9 +2261,9 @@ function setupEventListeners() {
       document.getElementById('subtasksSection').classList.remove('hidden');
       document.getElementById('commentsSection').classList.add('hidden');
       renderSubtasks();
-      document.getElementById('modalTitleText').textContent = 'Create Issue (AI Generated)';
+      document.getElementById('modalTitleText').textContent = 'Create Issue (AI Draft)';
       document.getElementById('issueModal').classList.remove('hidden');
-      showToast('✨ Issue prefilled with AI Assistant — review then save!');
+      showToast('Issue drafted — review details and save');
     };
   }
 
@@ -2251,7 +2304,7 @@ function setupEventListeners() {
           await fetch(`${API_BASE}/tasks/${id}`, { method: 'PUT', headers, body: JSON.stringify(payload) });
         } catch (err) {}
         showToast(`Updated issue TF-${id}`);
-        broadcastNotificationToWorkspace(`✏️ ${currentUser} updated issue TF-${id}: "${title.slice(0,40)}"`);
+        broadcastNotificationToWorkspace(`${currentUser} updated TF-${id}: "${title.slice(0,40)}"`);
       } else {
         const newIssue = { id: Date.now(), ...payload, subtasks: [...activeSubtasks] };
         issues.unshift(newIssue);
@@ -2268,8 +2321,8 @@ function setupEventListeners() {
             }
           }
         } catch (err) {}
-        showToast('✨ Created new issue!');
-        broadcastNotificationToWorkspace(`🆕 ${currentUser} created issue TF-${newIssue.id}: "${title.slice(0,40)}"`);
+        showToast('Created new issue');
+        broadcastNotificationToWorkspace(`${currentUser} created TF-${newIssue.id}: "${title.slice(0,40)}"`);
       }
 
       activeSubtasks = [];
@@ -2390,9 +2443,9 @@ function applyInlineMarkdown(text) {
   return text
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code style="background:rgba(87,157,255,0.15); color:var(--jira-blue); padding:1px 5px; border-radius:3px; font-size:0.75rem;">$1</code>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--accent-soft); color:var(--accent); padding:1px 5px; border-radius:3px; font-family:var(--font-mono); font-size:0.75rem;">$1</code>')
     .replace(/\[ \]/g, '<span style="color:var(--text-subdued);">☐</span>')
-    .replace(/\[x\]/gi, '<span style="color:#4edea3;">☑</span>');
+    .replace(/\[x\]/gi, '<span style="color:#059669;">☑</span>');
 }
 
 function showAiPreview(markdownText) {
@@ -2525,7 +2578,7 @@ function populateAssigneeDropdown(selectedAssignee = '') {
     const opt = document.createElement('option');
     opt.value = uname;
     const isOwner = activeWorkspaceOwner ? (uname.toLowerCase() === activeWorkspaceOwner.toLowerCase()) : (uname.toLowerCase() === currentUser.toLowerCase());
-    opt.textContent = `${uname}${isOwner ? ' 👑 (Owner)' : ''}`;
+    opt.textContent = `${uname}${isOwner ? ' (Owner)' : ''}`;
     if (selectedAssignee && selectedAssignee.toLowerCase() === uname.toLowerCase()) {
       opt.selected = true;
     }

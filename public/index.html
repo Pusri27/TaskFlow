@@ -3,105 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow — Enterprise Jira & Trello OS</title>
-  
-  <!-- Fonts -->
+  <title>TaskFlow — C++17 Issue & Sprint Tracker</title>
+
+  <!-- Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23388bff'><path d='M11.53 2c0 2.4-1.97 4.35-4.4 4.35H3.58V2h7.95zm.94 4.35c2.43 0 4.4 1.95 4.4 4.35v3.55h-4.4V6.35zM3.58 7.3h3.55c2.43 0 4.4 1.95 4.4 4.35v7.95H3.58V7.35zm16.84 0v12.3h-3.55V11.65c0-2.4 1.97-4.35 4.4-4.35z'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'><rect width='24' height='24' rx='6' fill='%232563EB'/><path d='M7 7h10v2.5H7V7zm0 4.5h6.5V14H7v-2.5zm0 4.5h4v2.5H7V16z' fill='white'/></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="jira-dark">
-  
-  <!-- 1. COMPANY PROFILE LANDING PAGE (Visible to unauthenticated visitors) -->
+<body class="precision-light">
+
+  <!-- 1. PRODUCT LANDING PAGE (Visible to unauthenticated visitors) -->
   <div id="landingPage" class="landing-page-wrapper">
-    <!-- Navbar Header -->
+
+    <!-- Minimal Sticky Navigation -->
     <header class="landing-nav">
       <div class="nav-container">
-        <div class="landing-brand">
-          <div class="brand-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H3.58V2h7.95zm.94 4.35c2.43 0 4.4 1.95 4.4 4.35v3.55h-4.4V6.35zM3.58 7.3h3.55c2.43 0 4.4 1.95 4.4 4.35v7.95H3.58V7.35zm16.84 0v12.3h-3.55V11.65c0-2.4 1.97-4.35 4.4-4.35z"/></svg>
+        <a href="#" class="landing-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="4" rx="1"/>
+              <rect x="3" y="10" width="12" height="4" rx="1"/>
+              <rect x="3" y="16" width="8" height="4" rx="1"/>
+            </svg>
           </div>
-          <span>TaskFlow Technologies Inc.</span>
-        </div>
+          <span>TaskFlow</span>
+          <span class="brand-stack-tag">C++17</span>
+        </a>
 
-        <nav class="landing-links">
-          <a href="#about">About Us</a>
-          <a href="#services">Services & Solutions</a>
-          <a href="#values">Core Values</a>
+        <nav class="landing-links" aria-label="Primary">
+          <a href="#preview">Workspace</a>
+          <a href="#services">Capabilities</a>
           <a href="#techstack">Architecture</a>
-          <a href="#contact">Contact</a>
         </nav>
 
         <div class="landing-nav-actions">
-          <button id="landingLoginBtn" class="btn btn-landing-ghost">Log In</button>
-          <button id="landingSignupBtn" class="btn btn-landing-primary">Client Portal Access</button>
+          <button id="landingLoginBtn" type="button" class="btn btn-landing-ghost">Sign in</button>
+          <button id="landingSignupBtn" type="button" class="btn btn-landing-primary">Create account</button>
         </div>
       </div>
     </header>
 
-    <!-- Corporate Hero Section -->
+    <!-- Editorial Product Hero -->
     <section class="hero-section">
       <div class="hero-container">
-        <div class="hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span>TaskFlow Technologies Inc. — Corporate Profile</span>
-        </div>
-
-        <h1 class="hero-title">Empowering High-Performance <br><span class="gradient-text">Engineering Teams Worldwide</span></h1>
-        <p class="hero-description">
-          TaskFlow Technologies is an industry-leading software engineering firm specializing in modern C++ high-throughput backend engines, distributed serverless cloud databases, and AI-assisted agile workflow platforms.
-        </p>
-
-        <div class="hero-cta-buttons">
-          <button id="heroGetStartedBtn" class="btn btn-hero-primary">
-            <span>Access Client Workspace</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-          </button>
-          <a href="#services" class="btn btn-hero-secondary">
-            <span>Our Services & Solutions</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
-          </a>
-        </div>
-
-        <!-- Corporate Metrics / Stats Bar -->
-        <div class="stats-counter-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; margin-top:3rem; padding:1.5rem; background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:12px;">
-          <div class="stat-item">
-            <h3 style="font-size:2rem; font-weight:800; color:#579dff; margin:0;">99.99%</h3>
-            <span style="font-size:0.8rem; color:var(--text-subdued);">SLA Uptime Guarantee</span>
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Drogon C++17 Engine · Neon PostgreSQL · Multi-Tenant</span>
           </div>
-          <div class="stat-item">
-            <h3 style="font-size:2rem; font-weight:800; color:#c084fc; margin:0;">10M+</h3>
-            <span style="font-size:0.8rem; color:var(--text-subdued);">Daily Micro-Operations</span>
+
+          <h1 class="hero-title">Issue tracking built on native C++17.</h1>
+          <p class="hero-description">
+            A fast, multi-tenant sprint workspace with Kanban, Backlog, Gantt Roadmap, Calendar, and Table views — powered by an async C++17 REST backend and serverless PostgreSQL.
+          </p>
+
+          <div class="hero-cta-buttons">
+            <button id="heroDemoBtn" type="button" class="btn btn-hero-primary">
+              <span>Try live demo</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button id="heroGetStartedBtn" type="button" class="btn btn-hero-secondary">
+              <span>Create workspace</span>
+            </button>
           </div>
-          <div class="stat-item">
-            <h3 style="font-size:2rem; font-weight:800; color:#4edea3; margin:0;">500+</h3>
-            <span style="font-size:0.8rem; color:var(--text-subdued);">Enterprise Client Teams</span>
-          </div>
-          <div class="stat-item">
-            <h3 style="font-size:2rem; font-weight:800; color:#facc15; margin:0;">&lt; 1ms</h3>
-            <span style="font-size:0.8rem; color:var(--text-subdued);">Sub-millisecond Latency</span>
+
+          <div class="hero-meta-bar">
+            <span>Zero setup required for demo</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>5 synchronized issue views</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>CSV export &amp; sprint analytics</span>
           </div>
         </div>
 
-        <!-- Live Interactive Visual Showcase Preview -->
-        <div class="hero-preview-frame" style="margin-top:4rem;">
+        <!-- Interactive Live Workspace Preview -->
+        <div id="preview" class="hero-preview-frame">
           <div class="frame-bar">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="frame-title">TaskFlow Enterprise Workspace — Interactive Platform Preview</span>
+            <div class="frame-address">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>taskflow.pusriananda.site</span>
+              <span class="frame-sep">/</span>
+              <span class="frame-path">workspace / sprint-1</span>
+            </div>
+            <span class="frame-pill">Interactive preview</span>
           </div>
+
           <div class="preview-mockup">
             <!-- Sidebar -->
             <div class="mock-sidebar">
               <div class="mock-brand">
                 <div class="mock-logo">TF</div>
-                <div class="mock-title">TaskFlow C++</div>
+                <div class="mock-title">TaskFlow Core</div>
               </div>
               <div class="mock-workspace-badge">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>Personal Workspace</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Engineering Team</span>
               </div>
 
               <div class="mock-nav-group">VIEWS</div>
@@ -110,15 +109,15 @@
                 <span>Board</span>
               </button>
               <button type="button" class="mock-nav" id="mockNavBacklog" onclick="switchMockTab('backlog')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                 <span>Backlog</span>
               </button>
               <button type="button" class="mock-nav" id="mockNavRoadmap" onclick="switchMockTab('roadmap')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-5 5"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m18 9-5 5-4-4-5 5"/></svg>
                 <span>Roadmap</span>
               </button>
               <button type="button" class="mock-nav" id="mockNavCalendar" onclick="switchMockTab('calendar')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 <span>Calendar</span>
               </button>
               <button type="button" class="mock-nav" id="mockNavAnalytics" onclick="switchMockTab('analytics')">
@@ -127,104 +126,171 @@
               </button>
             </div>
 
-            <!-- View Content Panels -->
+            <!-- Interactive View Panels -->
             <div class="mock-content-area">
-              
+
               <!-- 1. BOARD VIEW -->
               <div id="mockViewBoard" class="mock-view-panel">
                 <div class="mock-board">
                   <div class="mock-col">
-                    <div class="mock-col-head">TO DO <span class="mock-badge">2</span></div>
+                    <div class="mock-col-head">
+                      <span class="mock-col-title"><span class="status-dot dot-todo"></span>TO DO</span>
+                      <span class="mock-badge">2</span>
+                    </div>
                     <div class="mock-card">
-                      <span class="tag-badge backend">BACKEND</span>
-                      <h5>TF-101: Setup Drogon Engine</h5>
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-107</span>
+                        <span class="tag-badge security">SECURITY</span>
+                      </div>
+                      <h5>Multi-tenant workspace isolation</h5>
+                      <div class="mock-card-foot"><span>5 pts</span><span class="avatar">A</span></div>
+                    </div>
+                    <div class="mock-card">
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-108</span>
+                        <span class="tag-badge frontend">FRONTEND</span>
+                      </div>
+                      <h5>Calendar drag-to-reschedule grid</h5>
+                      <div class="mock-card-foot"><span>3 pts</span><span class="avatar">M</span></div>
+                    </div>
+                  </div>
+
+                  <div class="mock-col">
+                    <div class="mock-col-head">
+                      <span class="mock-col-title"><span class="status-dot dot-progress"></span>IN PROGRESS</span>
+                      <span class="mock-badge">2</span>
+                    </div>
+                    <div class="mock-card">
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-104</span>
+                        <span class="tag-badge backend">BACKEND</span>
+                      </div>
+                      <h5>JWT filter middleware &amp; SHA-256 auth</h5>
                       <div class="mock-card-foot"><span>5 pts</span><span class="avatar">P</span></div>
                     </div>
-                  </div>
-                  <div class="mock-col">
-                    <div class="mock-col-head">IN PROGRESS <span class="mock-badge">1</span></div>
                     <div class="mock-card">
-                      <span class="tag-badge frontend">FRONTEND</span>
-                      <h5>TF-103: Implement Jira Board UI</h5>
-                      <div class="mock-card-foot"><span>3 pts</span><span class="avatar">A</span></div>
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-105</span>
+                        <span class="tag-badge database">DATABASE</span>
+                      </div>
+                      <h5>Connection pool memory audit</h5>
+                      <div class="mock-card-foot"><span>3 pts</span><span class="avatar">B</span></div>
                     </div>
                   </div>
+
                   <div class="mock-col">
-                    <div class="mock-col-head">DONE <span class="mock-badge">1</span></div>
+                    <div class="mock-col-head">
+                      <span class="mock-col-title"><span class="status-dot dot-done"></span>DONE</span>
+                      <span class="mock-badge">2</span>
+                    </div>
                     <div class="mock-card">
-                      <span class="tag-badge database">DATABASE</span>
-                      <h5>TF-102: Connect Neon Postgres SSL</h5>
-                      <div class="mock-card-foot"><span>3 pts</span><span class="avatar">M</span></div>
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-101</span>
+                        <span class="tag-badge backend">BACKEND</span>
+                      </div>
+                      <h5>Drogon C++17 async REST controllers</h5>
+                      <div class="mock-card-foot"><span>8 pts</span><span class="avatar">P</span></div>
+                    </div>
+                    <div class="mock-card">
+                      <div class="mock-card-top">
+                        <span class="mock-key">TF-102</span>
+                        <span class="tag-badge database">DATABASE</span>
+                      </div>
+                      <h5>Neon PostgreSQL SSL pooler setup</h5>
+                      <div class="mock-card-foot"><span>5 pts</span><span class="avatar">S</span></div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <!-- 2. BACKLOG VIEW -->
-              <div id="mockViewBacklog" class="mock-view-panel hidden" style="padding:12px;">
-                <div style="font-size:0.75rem; font-weight:700; color:#579dff; margin-bottom:8px;">Sprint 1 Backlog Items (Active Sprint)</div>
-                <div style="display:flex; flex-direction:column; gap:6px;">
-                  <div class="mock-list-item" style="background:#1c2125; border:1px solid var(--jira-border); border-radius:5px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                      <span style="color:#579dff; font-weight:700;">TF-101</span>
-                      <span>Setup Drogon Engine C++</span>
+              <div id="mockViewBacklog" class="mock-view-panel hidden mock-panel-pad">
+                <div class="mock-panel-head">
+                  <strong>Sprint 1 Backlog</strong>
+                  <span>3 planned items</span>
+                </div>
+                <div class="mock-list-stack">
+                  <div class="mock-list-item">
+                    <div class="mock-list-left">
+                      <span class="mock-key">TF-101</span>
+                      <span>Drogon C++17 async REST API integration</span>
                     </div>
-                    <span style="background:rgba(87,157,255,0.2); color:#579dff; padding:2px 6px; border-radius:4px; font-weight:600;">5 pts</span>
+                    <span class="mock-pts-pill">8 pts</span>
                   </div>
-                  <div class="mock-list-item" style="background:#1c2125; border:1px solid var(--jira-border); border-radius:5px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                      <span style="color:#579dff; font-weight:700;">TF-102</span>
-                      <span>Connect Neon Postgres SSL Connection Pool</span>
+                  <div class="mock-list-item">
+                    <div class="mock-list-left">
+                      <span class="mock-key">TF-102</span>
+                      <span>Neon PostgreSQL TLS connection pooler</span>
                     </div>
-                    <span style="background:rgba(78,222,163,0.2); color:#4edea3; padding:2px 6px; border-radius:4px; font-weight:600;">3 pts</span>
+                    <span class="mock-pts-pill">5 pts</span>
+                  </div>
+                  <div class="mock-list-item">
+                    <div class="mock-list-left">
+                      <span class="mock-key">TF-109</span>
+                      <span>Auto-move issue to Done at 100% checklist</span>
+                    </div>
+                    <span class="mock-pts-pill">2 pts</span>
                   </div>
                 </div>
               </div>
 
               <!-- 3. ROADMAP VIEW -->
-              <div id="mockViewRoadmap" class="mock-view-panel hidden" style="padding:12px;">
-                <div style="font-size:0.75rem; font-weight:700; color:#c084fc; margin-bottom:10px;">Q3 Product Roadmap (Gantt Chart Timeline)</div>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                  <div>
-                    <div style="font-size:0.68rem; color:var(--text-subdued); margin-bottom:3px;">Backend Core Architecture</div>
-                    <div style="background:rgba(87,157,255,0.15); height:16px; border-radius:4px; position:relative; overflow:hidden;">
-                      <div style="background:#579dff; width:80%; height:100%; border-radius:4px; font-size:0.6rem; color:#fff; display:flex; align-items:center; padding-left:6px;">80% Complete</div>
-                    </div>
+              <div id="mockViewRoadmap" class="mock-view-panel hidden mock-panel-pad">
+                <div class="mock-panel-head">
+                  <strong>Sprint Delivery Timeline</strong>
+                  <span>Milestone progress</span>
+                </div>
+                <div class="mock-roadmap-stack">
+                  <div class="mock-roadmap-row">
+                    <div class="mock-roadmap-meta"><span>TF-101 · C++17 HTTP Engine</span><span>100%</span></div>
+                    <div class="mock-bar-track"><div class="mock-bar-fill fill-done" style="width:100%;"></div></div>
                   </div>
-                  <div>
-                    <div style="font-size:0.68rem; color:var(--text-subdued); margin-bottom:3px;">AI Copilot Assistant Engine</div>
-                    <div style="background:rgba(192,132,252,0.15); height:16px; border-radius:4px; position:relative; overflow:hidden;">
-                      <div style="background:#c084fc; width:65%; height:100%; border-radius:4px; font-size:0.6rem; color:#fff; display:flex; align-items:center; padding-left:6px;">65% Complete</div>
-                    </div>
+                  <div class="mock-roadmap-row">
+                    <div class="mock-roadmap-meta"><span>TF-104 · JWT Middleware &amp; Auth</span><span>65%</span></div>
+                    <div class="mock-bar-track"><div class="mock-bar-fill fill-progress" style="width:65%;"></div></div>
+                  </div>
+                  <div class="mock-roadmap-row">
+                    <div class="mock-roadmap-meta"><span>TF-107 · Multi-Tenant Workspace Sync</span><span>30%</span></div>
+                    <div class="mock-bar-track"><div class="mock-bar-fill fill-todo" style="width:30%;"></div></div>
                   </div>
                 </div>
               </div>
 
               <!-- 4. CALENDAR VIEW -->
-              <div id="mockViewCalendar" class="mock-view-panel hidden" style="padding:10px;">
-                <div style="font-size:0.72rem; font-weight:700; color:#4edea3; margin-bottom:6px;">August 2026 — Task Schedule Map</div>
-                <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; font-size:0.62rem; text-align:center;">
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Mon<div style="color:#579dff; font-weight:700; margin-top:2px;">TF-101</div></div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Tue<div style="color:#4edea3; font-weight:700; margin-top:2px;">TF-102</div></div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Wed<div style="color:#c084fc; font-weight:700; margin-top:2px;">TF-103</div></div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Thu</div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Fri<div style="color:#facc15; font-weight:700; margin-top:2px;">TF-104</div></div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Sat</div>
-                  <div style="background:#1c2125; padding:6px; border-radius:4px;">Sun</div>
+              <div id="mockViewCalendar" class="mock-view-panel hidden mock-panel-pad">
+                <div class="mock-panel-head">
+                  <strong>Issue Due Date Schedule</strong>
+                  <span>Drag cards across days</span>
+                </div>
+                <div class="mock-cal-grid">
+                  <div class="mock-cal-cell"><span>Mon</span><div class="mock-cal-pill">TF-101</div></div>
+                  <div class="mock-cal-cell"><span>Tue</span><div class="mock-cal-pill pill-green">TF-102</div></div>
+                  <div class="mock-cal-cell"><span>Wed</span><div class="mock-cal-pill">TF-104</div></div>
+                  <div class="mock-cal-cell"><span>Thu</span></div>
+                  <div class="mock-cal-cell"><span>Fri</span><div class="mock-cal-pill pill-amber">TF-105</div></div>
+                  <div class="mock-cal-cell"><span>Sat</span></div>
+                  <div class="mock-cal-cell"><span>Sun</span></div>
                 </div>
               </div>
 
               <!-- 5. ANALYTICS VIEW -->
-              <div id="mockViewAnalytics" class="mock-view-panel hidden" style="padding:10px;">
-                <div style="font-size:0.72rem; font-weight:700; color:#579dff; margin-bottom:6px;">Sprint Burndown & Team Workload</div>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-                  <div style="background:#1c2125; padding:8px; border-radius:6px;">
-                    <div style="font-size:0.65rem; color:var(--text-subdued);">Completion Rate</div>
-                    <div style="font-size:1.1rem; font-weight:800; color:#4edea3;">85.7%</div>
+              <div id="mockViewAnalytics" class="mock-view-panel hidden mock-panel-pad">
+                <div class="mock-panel-head">
+                  <strong>Sprint Velocity &amp; Allocation</strong>
+                  <span>Live workspace metrics</span>
+                </div>
+                <div class="mock-analytics-grid">
+                  <div class="mock-stat-card">
+                    <span>Completion Rate</span>
+                    <strong class="stat-emerald">68%</strong>
                   </div>
-                  <div style="background:#1c2125; padding:8px; border-radius:6px;">
-                    <div style="font-size:0.65rem; color:var(--text-subdued);">Team Workload</div>
-                    <div style="font-size:0.65rem; color:#579dff; font-weight:600; margin-top:4px;">Lead Dev: 11/15 pts</div>
+                  <div class="mock-stat-card">
+                    <span>Active Story Points</span>
+                    <strong class="stat-blue">32 pts</strong>
+                  </div>
+                  <div class="mock-stat-card">
+                    <span>Lead Dev Load</span>
+                    <strong>11 / 15 pts</strong>
                   </div>
                 </div>
               </div>
@@ -235,390 +301,346 @@
       </div>
     </section>
 
-    <!-- Company About Us Section -->
-    <section id="about" class="features-section" style="border-top: 1px solid var(--jira-border);">
+    <!-- Core Capabilities Section -->
+    <section id="services" class="features-section">
       <div class="section-container">
-        <div class="section-title">
-          <h2>About TaskFlow Technologies</h2>
-          <p>Innovating at the intersection of high-performance modern C++, cloud resilience, and intelligent automation.</p>
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top:2rem;">
-          <div class="feature-card" style="text-align:left;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#579dff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3>Company Mission</h3>
-            <p>To provide enterprise development teams with high-speed, secure, and resilient software infrastructure that accelerates software delivery cycles.</p>
-          </div>
-
-          <div class="feature-card" style="text-align:left;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 16 12 12 8"/></svg>
-            </div>
-            <h3>Our Vision</h3>
-            <p>To become the global standard for modern engineering management, empowering organizations to build scalable digital solutions effortlesslessly.</p>
-          </div>
-
-          <div class="feature-card" style="text-align:left;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4edea3" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Quality Guarantee</h3>
-            <p>Every software solution we deliver undergoes rigorous automated testing, static analysis, and zero-downtime containerized deployment.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services & Solutions Section -->
-    <section id="services" class="features-section" style="background: rgba(255,255,255,0.015); border-top: 1px solid var(--jira-border);">
-      <div class="section-container">
-        <div class="section-title">
-          <h2>Services & Corporate Solutions</h2>
-          <p>Comprehensive engineering services tailored to enterprise scale, security, and reliability.</p>
+        <div class="section-header-left">
+          <span class="section-kicker">CAPABILITIES</span>
+          <h2>Everything a sprint team needs, without visual noise.</h2>
+          <p>Built for clarity across daily standups, backlog grooming, and issue triage.</p>
         </div>
 
         <div class="features-grid">
-          <!-- Service 1 -->
-          <div class="feature-card">
+          <article class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#579dff" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
             </div>
-            <h3>Custom High-Performance Systems</h3>
-            <p>Development of ultra-fast backend microservices in C++17/20 using Drogon Framework and async I/O epoll event loops.</p>
-          </div>
+            <h3>Five synchronized views</h3>
+            <p>Switch instantly between Kanban Board, Sprint Backlog, Gantt Roadmap, Calendar Schedule, and Spreadsheet Table on the same live dataset.</p>
+          </article>
 
-          <!-- Service 2 -->
-          <div class="feature-card">
+          <article class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <h3>Cloud & Serverless Database Architecture</h3>
-            <p>Architecting resilient database solutions using Neon PostgreSQL, SSL connection pooling, automated failover, and branch isolation.</p>
-          </div>
+            <h3>Multi-tenant workspaces</h3>
+            <p>Each account maintains an isolated personal workspace and can invite registered teammates to collaborate with role-based membership controls.</p>
+          </article>
 
-          <!-- Service 3 -->
-          <div class="feature-card">
+          <article class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4edea3" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </div>
-            <h3>AI Copilot Integration</h3>
-            <p>Embedding Gemini & OpenAI LLM models into enterprise software workflows for automatic task breakdown, estimation, and intelligence.</p>
-          </div>
+            <h3>Checklist auto-transition</h3>
+            <p>Attach granular sub-tasks with live completion progress. Checking off the final sub-task automatically moves the parent issue to Done.</p>
+          </article>
 
-          <!-- Service 4 -->
-          <div class="feature-card">
+          <article class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
             </div>
-            <h3>Agile Workflow Platforms</h3>
-            <p>Full-featured Kanban boards, Scrum Sprints, Burndown Analytics, Roadmap Timeline Gantt charts, and Calendar Schedule View.</p>
-          </div>
+            <h3>Task breakdown copilot</h3>
+            <p>Draft structured issue descriptions, extract actionable checklists, and estimate Fibonacci story points directly from a short summary.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Burndown &amp; workload metrics</h3>
+            <p>Inspect sprint completion ratios, story-point distribution per engineer, and ideal vs. actual remaining points in one view.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Search, filter &amp; CSV export</h3>
+            <p>Filter issues by key, text, assignee, or priority in real time, and export the active board to clean CSV for reporting.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Technology Architecture Section -->
-    <section id="techstack" class="tech-section" style="border-top: 1px solid var(--jira-border);">
+    <!-- System Architecture Section -->
+    <section id="techstack" class="tech-section">
       <div class="section-container">
-        <div class="section-title">
-          <h2>Enterprise Tech Stack & Architecture</h2>
-          <p>Built from scratch using native modern C++ and cloud-native serverless infrastructure.</p>
+        <div class="section-header-left">
+          <span class="section-kicker">ARCHITECTURE</span>
+          <h2>Engineered from the ground up in native C++17.</h2>
+          <p>Single-container deployment combining compiled async HTTP handlers with serverless PostgreSQL.</p>
         </div>
 
         <div class="tech-grid">
-          <!-- 1. Official C++ Logo -->
           <div class="tech-card">
-            <div class="tech-logo">
-              <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
-                <path d="M50 5 L90 27 L90 73 L50 95 L10 73 L10 27 Z" fill="#00599C" stroke="#579dff" stroke-width="4"/>
-                <text x="50" y="62" font-size="32" font-family="Inter, sans-serif" font-weight="900" fill="#FFFFFF" text-anchor="middle">C++</text>
-              </svg>
-              <span>C++ Drogon</span>
+            <div class="tech-header">
+              <span class="tech-tag">BACKEND</span>
+              <span class="tech-mono">C++17 · Drogon</span>
             </div>
-            <h4>Modern C++ Async Engine</h4>
-            <p>Non-blocking epoll thread pool handling ultra-low latency API micro-operations.</p>
+            <h4>Async REST Controllers</h4>
+            <p>Non-blocking epoll HTTP server handling authentication, issue CRUD, workspace membership, subtasks, and comments under <code>/api/v1</code>.</p>
           </div>
 
-          <!-- 2. Official Neon Postgres Database Logo -->
           <div class="tech-card">
-            <div class="tech-logo">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4edea3" stroke-width="2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-              </svg>
-              <span>Neon Postgres</span>
+            <div class="tech-header">
+              <span class="tech-tag">DATABASE</span>
+              <span class="tech-mono">Neon PostgreSQL</span>
             </div>
-            <h4>Serverless PostgreSQL</h4>
-            <p>Cloud-native Postgres with automated SSL connection pooler and branch isolation.</p>
+            <h4>TLS Connection Pooling</h4>
+            <p>Serverless PostgreSQL connected via <code>sslmode=require</code> with parameterized queries, SHA-256 credential hashing, and health probes.</p>
           </div>
 
-          <!-- 3. Official Docker Whale Logo -->
           <div class="tech-card">
-            <div class="tech-logo">
-              <svg width="36" height="32" viewBox="0 0 24 24" fill="#388bff">
-                <path d="M13 10.5h-1.5V9H13v1.5zm-2 0H9.5V9H11v1.5zm-2 0H7.5V9H9v1.5zm-2 0H5.5V9H7v1.5zm6-2h-1.5V7H13v1.5zm-2 0H9.5V7H11v1.5zm-2 0H7.5V7H9v1.5zm4-2h-1.5V5H13v1.5zm-7.5 7.5C4.2 16 2 14.5 2 14.5c.8.2 2 .2 2.8-.2 1.3-.7 2.2-2.3 2.2-2.3h12s.6.8 1.5 1.2c1.2.6 3 .3 3.5.1-.3 1-1.3 2.7-3.5 3.2-3.8.9-8.5-1.5-13-1.5z"/>
-              </svg>
-              <span>Docker</span>
+            <div class="tech-header">
+              <span class="tech-tag">RUNTIME</span>
+              <span class="tech-mono">Docker · Vanilla JS</span>
             </div>
-            <h4>Containerized Deployment</h4>
-            <p>Multi-stage Docker containers ready for instant enterprise deployment anywhere.</p>
+            <h4>Zero-Bloat Frontend &amp; Container</h4>
+            <p>Multi-stage Dockerfile compiling the native binary and serving a zero-framework SPA with zero client bundler overhead.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Values Section -->
-    <section id="values" class="features-section" style="border-top: 1px solid var(--jira-border);">
-      <div class="section-container">
-        <div class="section-title">
-          <h2>Our Core Values</h2>
-          <p>The core principles guiding our engineering culture and client partnerships.</p>
-        </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;">
-          <div class="feature-card" style="text-align:left; display:flex; gap:1rem; align-items:flex-start;">
-            <div class="feature-icon" style="flex-shrink:0;">⚡</div>
-            <div>
-              <h3>Innovation & Speed First</h3>
-              <p>We build software designed for sub-millisecond execution, minimizing latency and maximizing developer productivity.</p>
-            </div>
-          </div>
-          <div class="feature-card" style="text-align:left; display:flex; gap:1rem; align-items:flex-start;">
-            <div class="feature-icon" style="flex-shrink:0;">🛡️</div>
-            <div>
-              <h3>Security & Isolation</h3>
-              <p>Strict data segregation per workspace, enterprise JWT authentication, and SSL encrypted cloud connections.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Corporate Footer -->
+    <!-- Honest Minimal Footer -->
     <footer id="contact" class="landing-footer">
-      <div class="footer-container" style="flex-direction:column; gap:1.5rem; align-items:center; text-align:center;">
-        <div class="landing-brand">
-          <div class="brand-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H3.58V2h7.95zm.94 4.35c2.43 0 4.4 1.95 4.4 4.35v3.55h-4.4V6.35zM3.58 7.3h3.55c2.43 0 4.4 1.95 4.4 4.35v7.95H3.58V7.35zm16.84 0v12.3h-3.55V11.65c0-2.4 1.97-4.35 4.4-4.35z"/></svg>
+      <div class="footer-container">
+        <div class="footer-left">
+          <div class="landing-brand footer-brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="4" rx="1"/>
+                <rect x="3" y="10" width="12" height="4" rx="1"/>
+                <rect x="3" y="16" width="8" height="4" rx="1"/>
+              </svg>
+            </div>
+            <span>TaskFlow</span>
           </div>
-          <span>TaskFlow Technologies Inc.</span>
+          <p class="footer-sub">Built by <a href="https://pusriananda.site" target="_blank" rel="noopener noreferrer">Pusri Ananda</a> · C++17 Drogon &amp; Neon PostgreSQL</p>
         </div>
-
-        <p style="font-size:0.85rem; color:var(--text-subdued); max-width:600px; margin:0 auto;">
-          Headquarters: Silicon Valley Tech Plaza, San Francisco, CA 94105. <br>
-          Email: contact@taskflow-technologies.com | Phone: +1 (800) 555-TASK
-        </p>
 
         <div class="footer-right">
-          <button id="footerSignupBtn" class="btn btn-landing-primary" style="padding:0.6rem 1.8rem; font-size:0.9rem;">Client Portal Access</button>
+          <button id="footerDemoBtn" type="button" class="btn btn-landing-ghost">Try live demo</button>
+          <button id="footerSignupBtn" type="button" class="btn btn-landing-primary">Open workspace</button>
         </div>
-
-        <span style="font-size:0.75rem; color:var(--text-subdued); margin-top:1rem;">
-          TaskFlow Technologies Inc. © 2026. All Rights Reserved. Confidential Corporate Profile.
-        </span>
       </div>
     </footer>
   </div>
 
-  <!-- 2. MANDATORY AUTH PORTAL MODAL (Log In / Register Portal) -->
-  <div id="authPortal" class="auth-portal-screen hidden">
+  <!-- 2. AUTH PORTAL MODAL (Sign In / Create Account) -->
+  <div id="authPortal" class="auth-portal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="authPortalTitle">
     <div class="auth-card-glass">
-      <button type="button" id="closeAuthPortalBtn" class="close-btn" style="position:absolute; top:18px; right:22px; background:rgba(255,255,255,0.06); border:1px solid var(--jira-border); color:var(--text-subdued); width:32px; height:32px; border-radius:50%; display:grid; place-items:center; cursor:pointer; font-size:1.2rem; transition:all 0.2s ease;">&times;</button>
-      
+      <button type="button" id="closeAuthPortalBtn" class="close-btn auth-close-btn" aria-label="Close authentication modal">&times;</button>
+
       <div class="auth-brand-head">
-        <div class="auth-logo-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H3.58V2h7.95zm.94 4.35c2.43 0 4.4 1.95 4.4 4.35v3.55h-4.4V6.35zM3.58 7.3h3.55c2.43 0 4.4 1.95 4.4 4.35v7.95H3.58V7.35zm16.84 0v12.3h-3.55V11.65c0-2.4 1.97-4.35 4.4-4.35z"/></svg>
+        <div class="auth-logo-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <rect x="3" y="10" width="12" height="4" rx="1"/>
+            <rect x="3" y="16" width="8" height="4" rx="1"/>
+          </svg>
         </div>
         <div class="auth-brand-text">
-          <h1>TaskFlow Technologies</h1>
-          <span>Enterprise Workspace Portal</span>
+          <h1 id="authPortalTitle">TaskFlow</h1>
+          <span>Workspace Authentication</span>
         </div>
       </div>
 
       <div class="auth-tabs">
-        <button type="button" id="tabLoginBtn" class="auth-tab active">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          Log In
-        </button>
-        <button type="button" id="tabRegisterBtn" class="auth-tab">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-          Register Account
-        </button>
+        <button type="button" id="tabLoginBtn" class="auth-tab active">Sign in</button>
+        <button type="button" id="tabRegisterBtn" class="auth-tab">Create account</button>
       </div>
 
       <form id="authPortalForm" class="auth-form-body">
-        <!-- Username Field -->
         <div class="form-group-custom">
-          <label for="portalUsername">Username / Account ID</label>
-          <div class="input-with-icon-wrapper" style="position:relative;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8c9bab" stroke-width="2" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <input type="text" id="portalUsername" class="auth-input-field" required placeholder="e.g. admin_lead" autocomplete="off" style="padding-left:38px;" />
+          <label for="portalUsername">Username</label>
+          <div class="input-with-icon-wrapper">
+            <svg class="input-prefix-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="portalUsername" class="auth-input-field" required placeholder="e.g. admin_lead" autocomplete="username" />
           </div>
         </div>
 
-        <!-- Password Field -->
         <div class="form-group-custom">
-          <label for="portalPassword">Security Password</label>
-          <div class="input-with-icon-wrapper" style="position:relative;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8c9bab" stroke-width="2" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <input type="password" id="portalPassword" class="auth-input-field" required placeholder="••••••••••••" style="padding-left:38px; padding-right:38px;" />
-            <button type="button" id="togglePasswordVisibilityBtn" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:#8c9bab; cursor:pointer; padding:4px;" onclick="toggleAuthPasswordVisibility()">
-              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <label for="portalPassword">Password</label>
+          <div class="input-with-icon-wrapper">
+            <svg class="input-prefix-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="portalPassword" class="auth-input-field has-suffix" required placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" id="togglePasswordVisibilityBtn" class="input-suffix-btn" onclick="toggleAuthPasswordVisibility()" aria-label="Toggle password visibility">
+              <svg id="eyeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
         </div>
 
         <div id="portalAuthError" class="auth-error-badge hidden"></div>
 
-        <button type="submit" id="portalSubmitBtn" class="btn btn-portal-primary" style="display:flex; align-items:center; justify-content:center; gap:8px;">
-          <span id="portalSubmitBtnText">Log In to Workspace</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        <button type="submit" id="portalSubmitBtn" class="btn btn-portal-primary">
+          <span id="portalSubmitBtnText">Sign in to workspace</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button type="button" id="authQuickDemoBtn" class="btn btn-demo-outline">
+        Continue with live demo workspace
+      </button>
     </div>
   </div>
 
   <!-- 3. MAIN TASKFLOW WORKSPACE (Hidden until authenticated) -->
   <div id="jiraApp" class="jira-layout hidden">
-    
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop hidden"></div>
+
     <!-- Left Sidebar Navigation -->
-    <aside class="jira-sidebar">
+    <aside id="jiraSidebar" class="jira-sidebar">
       <div class="sidebar-header">
-        <div class="project-avatar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H3.58V2h7.95zm.94 4.35c2.43 0 4.4 1.95 4.4 4.35v3.55h-4.4V6.35zM3.58 7.3h3.55c2.43 0 4.4 1.95 4.4 4.35v7.95H3.58V7.35zm16.84 0v12.3h-3.55V11.65c0-2.4 1.97-4.35 4.4-4.35z"/></svg>
+        <div class="project-avatar" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <rect x="3" y="10" width="12" height="4" rx="1"/>
+            <rect x="3" y="16" width="8" height="4" rx="1"/>
+          </svg>
         </div>
         <div class="project-details">
-          <span class="project-name">TaskFlow C++</span>
-          <span class="project-type" id="workspaceTypeBadge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private Workspace</span>
+          <span class="project-name">TaskFlow</span>
+          <span class="project-type" id="workspaceTypeBadge">Private Workspace</span>
         </div>
       </div>
 
       <!-- Workspace Switcher Selector -->
-      <div class="workspace-switcher-wrapper" style="padding: 12px 12px 10px 12px; border-bottom: 1px solid var(--border-color); position: relative;">
-        <label style="font-size: 0.68rem; color: var(--text-subdued); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 6px;">Active Workspace</label>
-        
-        <!-- Custom Professional UI Dropdown Component -->
-        <div class="custom-dropdown" id="workspaceCustomDropdown" style="position: relative;">
+      <div class="workspace-switcher-wrapper">
+        <label class="switcher-label" for="workspaceSelector">Active Workspace</label>
+        <div class="custom-dropdown" id="workspaceCustomDropdown">
           <button type="button" class="dropdown-trigger-btn" id="workspaceDropdownBtn">
             <div class="trigger-label">
-              <svg class="trigger-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg class="trigger-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span id="workspaceDropdownSelectedText">Personal Workspace</span>
             </div>
-            <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          
-          <!-- Select dropdown overlay for Playwright & accessibility -->
-          <select id="workspaceSelector" class="custom-select-overlay" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5;" onchange="switchWorkspaceContext(this.value)">
+
+          <select id="workspaceSelector" class="custom-select-overlay" onchange="switchWorkspaceContext(this.value)">
             <option value="personal">Personal Workspace</option>
           </select>
         </div>
       </div>
 
-      <nav class="sidebar-menu">
-        <div class="menu-group-label">PLANNING & WORKFLOW</div>
+      <nav class="sidebar-menu" aria-label="Workspace views">
+        <div class="menu-group-label">VIEWS</div>
         <a href="#" class="menu-item active" id="navBoard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
           <span>Board</span>
         </a>
         <a href="#" class="menu-item" id="navBacklog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <span>Backlog</span>
           <span class="badge-count" id="backlogCount">0</span>
         </a>
         <a href="#" class="menu-item" id="navRoadmap">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-5 5"/></svg>
-          <span>Roadmap Timeline</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m18 9-5 5-4-4-5 5"/></svg>
+          <span>Roadmap</span>
         </a>
         <a href="#" class="menu-item" id="navCalendar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>Calendar Schedule</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar</span>
         </a>
         <a href="#" class="menu-item" id="navTable">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
-          <span>Spreadsheet View</span>
-        </a>
-        <a href="#" class="menu-item" id="openAnalyticsBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Analytics & Workload</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+          <span>Table</span>
         </a>
 
-        <div class="menu-group-label">COLLABORATION</div>
+        <div class="menu-group-label">WORKSPACE</div>
+        <a href="#" class="menu-item" id="openAnalyticsBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
+        </a>
         <a href="#" class="menu-item" id="openInviteTeamBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-          <span>+ Invite Team</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <span>Team &amp; Invites</span>
         </a>
       </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span>C++17 API · Neon DB</span>
+        </div>
+      </div>
     </aside>
 
     <!-- Right Main Workspace -->
     <div class="jira-main">
-      
+
       <!-- Top Global Bar -->
       <header class="jira-topbar">
-        <div class="topbar-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="jiraSearch" placeholder="Search issues, keys (TF-101)..." />
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn-ghost mobile-menu-btn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <div class="topbar-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="jiraSearch" placeholder="Search issues, keys (TF-101)..." />
+          </div>
         </div>
 
         <div class="topbar-actions">
-          <button id="inviteTeamTopbarBtn" class="btn btn-jira-secondary" style="display:flex; align-items:center; gap:6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-            <span>+ Invite Team</span>
-          </button>
-
           <!-- Notification Bell Center -->
           <div class="notification-wrapper">
-            <button id="notificationBellBtn" class="icon-btn-ghost" title="Notifications">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="notif-badge" id="notifBadgeCount">3</span>
+            <button type="button" id="notificationBellBtn" class="icon-btn-ghost" title="Notifications" aria-label="Notifications">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notifBadgeCount">0</span>
             </button>
             <div id="notificationPopover" class="notification-popover hidden">
               <div class="notif-header">
-                <strong>Activity Notifications</strong>
-                <button id="clearNotifsBtn" class="btn-text-sm">Clear All</button>
+                <strong>Activity</strong>
+                <button type="button" id="clearNotifsBtn" class="btn-text-sm">Clear all</button>
               </div>
               <div class="notif-list" id="notifList"></div>
             </div>
           </div>
 
-          <button id="exportCsvBtn" class="btn btn-jira-secondary" title="Export Board to CSV">
+          <button type="button" id="exportCsvBtn" class="btn btn-jira-secondary topbar-csv-btn" title="Export Board to CSV">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Export CSV</span>
           </button>
-          <button id="createIssueBtn" class="btn btn-jira-primary">+ Create Issue</button>
-          
+
+          <button type="button" id="createIssueBtn" class="btn btn-jira-primary">+ New Issue</button>
+
           <div id="authSection">
             <div id="userProfile" class="jira-avatar-profile">
               <div class="avatar-circle" id="avatarText">U</div>
-              <span id="jiraUsername">Username</span>
-              <button id="jiraLogout" class="icon-btn-ghost" title="Logout">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span id="jiraUsername" class="profile-username">Username</span>
+              <button type="button" id="jiraLogout" class="icon-btn-ghost" title="Sign out" aria-label="Sign out">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- Jira Project Workspace Area -->
+      <!-- Main Workspace Content -->
       <div class="jira-content">
-        <!-- Breadcrumbs & Header -->
         <div class="jira-header-bar">
           <div class="breadcrumbs">
-            <span>Projects</span> / <span class="active-project">TaskFlow C++ Engine</span> / <span id="currentViewName">TF Board</span>
+            <span>Workspace</span>
+            <span class="crumb-sep">/</span>
+            <span class="active-project">TaskFlow</span>
+            <span class="crumb-sep">/</span>
+            <span id="currentViewName">Board</span>
           </div>
-          
+
           <div class="board-title-row">
-            <h1 id="pageTitleHeading">TF Board <span class="dnd-badge">Drag & Drop Enabled</span></h1>
+            <h1 id="pageTitleHeading">Sprint Board</h1>
             <div class="board-filters">
               <div class="assignee-avatars">
                 <span class="user-pill active" data-assignee="all">All Issues</span>
-                <span class="user-pill" data-assignee="mine">Only My Issues</span>
+                <span class="user-pill" data-assignee="mine">My Issues</span>
               </div>
               <div class="filter-dropdown">
-                <select id="epicFilter">
+                <select id="epicFilter" aria-label="Filter by priority">
                   <option value="all">All Priorities</option>
                   <option value="high">High Priority</option>
                   <option value="medium">Medium Priority</option>
@@ -629,82 +651,83 @@
           </div>
         </div>
 
-        <!-- VIEW 1: Jira Board Columns (TO DO, IN PROGRESS, DONE) -->
+        <!-- VIEW 1: Kanban Board Columns -->
         <div id="jiraBoardView" class="jira-board">
           <!-- Column 1: TO DO -->
-          <div class="jira-column" data-status="pending" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'pending')">
+          <div class="jira-column" data-status="pending" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'pending')">
             <div class="column-header">
-              <span class="col-title">TO DO</span>
+              <span class="col-title"><span class="status-dot dot-todo"></span>TO DO</span>
               <div class="col-header-right">
                 <span class="story-points-badge" id="pointsTodo" title="Story Points">0 pts</span>
                 <span class="issue-count" id="countTodo">0</span>
               </div>
             </div>
             <div class="column-cards" id="colTodo"></div>
-            <button class="add-issue-inline" onclick="openCreateModalWithStatus('pending')">+ Create issue</button>
+            <button type="button" class="add-issue-inline" onclick="openCreateModalWithStatus('pending')">+ Add issue</button>
           </div>
 
           <!-- Column 2: IN PROGRESS -->
-          <div class="jira-column" data-status="in_progress" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'in_progress')">
+          <div class="jira-column" data-status="in_progress" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'in_progress')">
             <div class="column-header">
-              <span class="col-title">IN PROGRESS</span>
+              <span class="col-title"><span class="status-dot dot-progress"></span>IN PROGRESS</span>
               <div class="col-header-right">
                 <span class="story-points-badge" id="pointsInProgress" title="Story Points">0 pts</span>
                 <span class="issue-count" id="countInProgress">0</span>
               </div>
             </div>
             <div class="column-cards" id="colInProgress"></div>
-            <button class="add-issue-inline" onclick="openCreateModalWithStatus('in_progress')">+ Create issue</button>
+            <button type="button" class="add-issue-inline" onclick="openCreateModalWithStatus('in_progress')">+ Add issue</button>
           </div>
 
           <!-- Column 3: DONE -->
-          <div class="jira-column" data-status="completed" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'completed')">
+          <div class="jira-column" data-status="completed" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'completed')">
             <div class="column-header">
-              <span class="col-title">DONE</span>
+              <span class="col-title"><span class="status-dot dot-done"></span>DONE</span>
               <div class="col-header-right">
                 <span class="story-points-badge" id="pointsDone" title="Story Points">0 pts</span>
                 <span class="issue-count" id="countDone">0</span>
               </div>
             </div>
             <div class="column-cards" id="colDone"></div>
-            <button class="add-issue-inline" onclick="openCreateModalWithStatus('completed')">+ Create issue</button>
+            <button type="button" class="add-issue-inline" onclick="openCreateModalWithStatus('completed')">+ Add issue</button>
           </div>
         </div>
 
-        <!-- VIEW 2: Jira Backlog View -->
+        <!-- VIEW 2: Backlog View -->
         <div id="jiraBacklogView" class="jira-backlog-container hidden">
-          <!-- Sprint 1 Section -->
           <div class="backlog-sprint-box">
             <div class="sprint-header">
               <div class="sprint-title-info">
-                <h3>TF Sprint 1 (Active)</h3>
-                <span class="sprint-dates">Aug 7 - Aug 21</span>
+                <h3>Sprint 1</h3>
+                <span class="sprint-status-pill">Active</span>
+                <span class="sprint-dates">Current Iteration</span>
               </div>
               <span class="sprint-count" id="sprintIssueCount">0 issues</span>
             </div>
             <div class="backlog-issue-list" id="sprintIssuesList"></div>
           </div>
 
-          <!-- Backlog Section -->
           <div class="backlog-sprint-box">
             <div class="sprint-header">
               <div class="sprint-title-info">
                 <h3>Backlog</h3>
-                <span class="sprint-dates">Unplanned Work Items</span>
+                <span class="sprint-dates">Unstarted Work Items</span>
               </div>
               <span class="sprint-count" id="backlogIssueCount">0 issues</span>
             </div>
             <div class="backlog-issue-list" id="backlogIssuesList"></div>
-            <button class="add-issue-inline" onclick="openCreateModalWithStatus('pending')" style="margin-top: 10px;">+ Create issue in Backlog</button>
+            <button type="button" class="add-issue-inline" onclick="openCreateModalWithStatus('pending')" style="margin-top: 8px;">+ Add issue to backlog</button>
           </div>
         </div>
 
-        <!-- VIEW 3: Interactive Roadmap Timeline (Gantt Chart View) -->
+        <!-- VIEW 3: Roadmap Timeline -->
         <div id="jiraRoadmapView" class="jira-roadmap-container hidden">
           <div class="roadmap-box">
             <div class="roadmap-header">
-              <h3>Q3 Product Roadmap & Milestones</h3>
-              <span class="sprint-dates">Interactive Gantt Timeline</span>
+              <div>
+                <h3>Product Roadmap</h3>
+                <span class="sprint-dates">Milestone completion timeline</span>
+              </div>
             </div>
             <div class="roadmap-timeline-grid" id="roadmapTimelineList"></div>
           </div>
@@ -713,17 +736,21 @@
         <!-- VIEW 4: Calendar Schedule View -->
         <div id="jiraCalendarView" class="jira-calendar-container hidden">
           <div class="calendar-box">
-            <div class="calendar-header" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <button type="button" id="calPrevBtn" onclick="navigateCalendar(-1)" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:1rem;">&lsaquo;</button>
-              <h3 id="calMonthYearLabel" style="margin:0; flex:1; text-align:center;"></h3>
-              <button type="button" id="calNextBtn" onclick="navigateCalendar(1)" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:1rem;">&rsaquo;</button>
-              <select id="calMonthSelect" onchange="setCalendarMonth()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); border-radius:6px; padding:4px 8px;">
-                <option value="0">January</option><option value="1">February</option><option value="2">March</option>
-                <option value="3">April</option><option value="4">May</option><option value="5">June</option>
-                <option value="6">July</option><option value="7">August</option><option value="8">September</option>
-                <option value="9">October</option><option value="10">November</option><option value="11">December</option>
-              </select>
-              <input type="number" id="calYearInput" min="2020" max="2035" onchange="setCalendarMonth()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); border-radius:6px; padding:4px 8px; width:72px;" />
+            <div class="calendar-header">
+              <div class="cal-nav-group">
+                <button type="button" id="calPrevBtn" class="cal-nav-btn" onclick="navigateCalendar(-1)" aria-label="Previous month">&lsaquo;</button>
+                <button type="button" id="calNextBtn" class="cal-nav-btn" onclick="navigateCalendar(1)" aria-label="Next month">&rsaquo;</button>
+                <h3 id="calMonthYearLabel"></h3>
+              </div>
+              <div class="cal-picker-group">
+                <select id="calMonthSelect" onchange="setCalendarMonth()" aria-label="Select month">
+                  <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+                  <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+                  <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+                  <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+                </select>
+                <input type="number" id="calYearInput" min="2020" max="2035" onchange="setCalendarMonth()" aria-label="Year" class="cal-year-input" />
+              </div>
             </div>
             <div class="calendar-grid-header">
               <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
@@ -732,7 +759,7 @@
           </div>
         </div>
 
-        <!-- VIEW 5: Compact Table Spreadsheet View -->
+        <!-- VIEW 5: Compact Table View -->
         <div id="jiraTableView" class="jira-table-container hidden">
           <div class="table-box">
             <table class="spreadsheet-table">
@@ -742,9 +769,9 @@
                   <th>Summary</th>
                   <th>Status</th>
                   <th>Priority</th>
-                  <th>Label</th>
+                  <th>Component</th>
                   <th>Points</th>
-                  <th>Dependency</th>
+                  <th>Blocked By</th>
                 </tr>
               </thead>
               <tbody id="spreadsheetBody"></tbody>
@@ -756,36 +783,34 @@
     </div>
   </div>
 
-  <!-- Invite Team Members Modal with GitHub-Style Live Account Dropdown -->
+  <!-- Invite Team Members Modal -->
   <div id="inviteTeamModal" class="jira-modal-overlay hidden">
     <div class="jira-modal-dialog">
       <div class="modal-head">
-        <h2>Invite Team Members to Project</h2>
-        <button id="closeInviteTeamModal" class="close-btn">&times;</button>
+        <h2>Team &amp; Workspace Invites</h2>
+        <button type="button" id="closeInviteTeamModal" class="close-btn" aria-label="Close">&times;</button>
       </div>
 
       <div class="form-row" style="position:relative;">
-        <label for="inviteUsername">Search Registered Account (GitHub Style Autocomplete)</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="inviteUsername" class="jira-input" placeholder="Type username e.g. alex_frontend, maria_qa..." autocomplete="off" />
-          <button type="button" id="sendInviteBtn" class="btn btn-jira-primary">Add Teammate</button>
+        <label for="inviteUsername">Add Registered Collaborator</label>
+        <div class="inline-action-row">
+          <input type="text" id="inviteUsername" class="jira-input" placeholder="Search username (e.g. alex_frontend, maria_qa)..." autocomplete="off" />
+          <button type="button" id="sendInviteBtn" class="btn btn-jira-primary">Invite</button>
         </div>
-        
-        <!-- GitHub Style Autocomplete Account Suggestions Dropdown -->
         <div id="inviteSearchDropdown" class="invite-dropdown-box hidden"></div>
       </div>
 
       <div class="form-section">
-        <label>Share Project Invite Link</label>
-        <div style="display:flex; gap:8px; margin-top:6px;">
-          <input type="text" id="inviteLinkInput" class="jira-input" readonly value="http://localhost:8085/?invite=TF-PROJECT-JOIN-99182" />
-          <button type="button" id="copyInviteLinkBtn" class="btn btn-jira-secondary">Copy Link</button>
+        <label for="inviteLinkInput">Workspace Invite Link</label>
+        <div class="inline-action-row" style="margin-top:6px;">
+          <input type="text" id="inviteLinkInput" class="jira-input mono-input" readonly value="https://taskflow.pusriananda.site/?invite=TF-PROJECT-JOIN-99182" />
+          <button type="button" id="copyInviteLinkBtn" class="btn btn-jira-secondary">Copy link</button>
         </div>
       </div>
 
       <div class="form-section">
-        <label>Project Team Members (Isolated Workspace)</label>
-        <div id="projectMemberList" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;"></div>
+        <label>Workspace Members</label>
+        <div id="projectMemberList" class="member-list-stack"></div>
       </div>
 
       <div class="modal-foot">
@@ -794,18 +819,18 @@
     </div>
   </div>
 
-  <!-- Floating AI Assistant Button (Hidden on Landing Page, Shown only inside Workspace) -->
-  <button id="openAiPromptBtn" class="floating-ai-btn hidden">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ai-sparkle"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-    <span>AI Assistant</span>
+  <!-- Floating AI Copilot Trigger (Workspace only) -->
+  <button type="button" id="openAiPromptBtn" class="floating-ai-btn hidden">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+    <span>AI Copilot</span>
   </button>
 
-  <!-- Create/Edit Issue Modal with AI Predictor, Sub-Tasks, Story Points, Dependencies, & Labels -->
+  <!-- Create / Edit Issue Modal -->
   <div id="issueModal" class="jira-modal-overlay hidden">
     <div class="jira-modal-dialog wide-dialog">
       <div class="modal-head">
         <h2 id="modalTitleText">Create Issue</h2>
-        <button id="closeIssueModal" class="close-btn">&times;</button>
+        <button type="button" id="closeIssueModal" class="close-btn" aria-label="Close">&times;</button>
       </div>
 
       <form id="issueForm">
@@ -813,7 +838,7 @@
 
         <div class="form-row">
           <label>Project</label>
-          <div class="read-only-box">TaskFlow C++ Engine (TF)</div>
+          <div class="read-only-box">TaskFlow Core (TF)</div>
         </div>
 
         <div class="form-row-2">
@@ -822,21 +847,21 @@
             <select id="issueType" class="jira-input">
               <option value="task">Task</option>
               <option value="story">User Story</option>
-              <option value="bug">Bug Fix</option>
+              <option value="bug">Bug</option>
             </select>
           </div>
 
           <div class="form-col">
             <div class="label-row">
-              <label for="issuePoints">Story Points (Fibonacci)</label>
-              <button type="button" id="aiAutoPointBtn" class="ai-inline-btn">🤖 AI Estimate</button>
+              <label for="issuePoints">Story Points</label>
+              <button type="button" id="aiAutoPointBtn" class="ai-inline-btn">AI Estimate</button>
             </div>
             <select id="issuePoints" class="jira-input">
-              <option value="1">1 Point (Small)</option>
-              <option value="2">2 Points (Medium)</option>
-              <option value="3" selected>3 Points (Standard)</option>
-              <option value="5">5 Points (Complex)</option>
-              <option value="8">8 Points (Epic)</option>
+              <option value="1">1 pt (Small)</option>
+              <option value="2">2 pts (Medium)</option>
+              <option value="3" selected>3 pts (Standard)</option>
+              <option value="5">5 pts (Complex)</option>
+              <option value="8">8 pts (Epic)</option>
             </select>
           </div>
         </div>
@@ -845,20 +870,20 @@
           <div class="label-row">
             <label for="issueSummary">Summary *</label>
             <button type="button" id="aiGenerateBtn" class="ai-inline-btn">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
               <span>AI Breakdown</span>
             </button>
           </div>
-          <input type="text" id="issueSummary" class="jira-input" required placeholder="e.g. Optimize Drogon PostgreSQL Connection Pool" />
+          <input type="text" id="issueSummary" class="jira-input" required placeholder="e.g. Optimize Drogon PostgreSQL connection pool" />
         </div>
 
         <div class="form-row">
-          <label for="issueDescription">Description (Markdown Supported)</label>
-          <textarea id="issueDescription" class="jira-input" rows="3" placeholder="Add details or click 'AI Breakdown' to auto-generate sub-tasks..."></textarea>
-          <div id="aiDescPreview" class="hidden" style="margin-top:6px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:8px; padding:12px 14px; font-size:0.8rem; line-height:1.7; color:var(--text-main); max-height:220px; overflow-y:auto;"></div>
+          <label for="issueDescription">Description</label>
+          <textarea id="issueDescription" class="jira-input" rows="3" placeholder="Add implementation notes or click AI Breakdown to draft subtasks..."></textarea>
+          <div id="aiDescPreview" class="ai-desc-preview hidden"></div>
         </div>
 
-        <div class="form-row-3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+        <div class="form-row-3">
           <div class="form-col">
             <label for="issueAssignee">Assignee</label>
             <select id="issueAssignee" class="jira-input">
@@ -867,7 +892,7 @@
           </div>
 
           <div class="form-col">
-            <label for="issueLabel">Label / Component Tag</label>
+            <label for="issueLabel">Component</label>
             <select id="issueLabel" class="jira-input">
               <option value="Backend">Backend</option>
               <option value="Frontend">Frontend</option>
@@ -878,19 +903,19 @@
           </div>
 
           <div class="form-col">
-            <label for="issueBlockedBy">Dependency (Blocked By)</label>
+            <label for="issueBlockedBy">Blocked By</label>
             <select id="issueBlockedBy" class="jira-input">
-              <option value="">None (No Obstruction)</option>
-              <option value="TF-101">TF-101 (Setup Drogon Engine)</option>
-              <option value="TF-102">TF-102 (Connect Neon Postgres)</option>
+              <option value="">None</option>
+              <option value="TF-101">TF-101 (Drogon Engine)</option>
+              <option value="TF-102">TF-102 (Neon Postgres)</option>
             </select>
           </div>
         </div>
 
-        <!-- Sub-Tasks Checklist Section -->
+        <!-- Sub-Tasks Checklist -->
         <div id="subtasksSection" class="form-section">
           <div class="section-title-row">
-            <label>Sub-Tasks Checklist (Auto-Move Enabled)</label>
+            <label>Sub-tasks</label>
             <span class="subtask-progress" id="subtaskProgress">0/0 completed</span>
           </div>
           <div class="progress-bar-container">
@@ -898,22 +923,22 @@
           </div>
           <div class="subtasks-list" id="subtasksList"></div>
           <div class="add-subtask-row">
-            <input type="text" id="newSubtaskInput" class="jira-input input-sm" placeholder="Add a new checklist item..." />
-            <button type="button" id="addSubtaskBtn" class="btn btn-jira-secondary btn-sm">+ Add Item</button>
+            <input type="text" id="newSubtaskInput" class="jira-input input-sm" placeholder="Add checklist item..." />
+            <button type="button" id="addSubtaskBtn" class="btn btn-jira-secondary btn-sm">Add</button>
           </div>
         </div>
 
-        <!-- Comments & Discussion Stream Section -->
-        <div id="commentsSection" class="form-section" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 14px;">
-          <label>Activity & Comments</label>
+        <!-- Comments -->
+        <div id="commentsSection" class="form-section">
+          <label style="display:block; margin-bottom:8px;">Comments</label>
           <div class="comments-list" id="commentsList"></div>
           <div class="add-comment-row">
-            <input type="text" id="newCommentInput" class="jira-input input-sm" placeholder="Add a comment to this issue..." />
+            <input type="text" id="newCommentInput" class="jira-input input-sm" placeholder="Write a comment..." />
             <button type="button" id="addCommentBtn" class="btn btn-jira-primary btn-sm">Comment</button>
           </div>
         </div>
 
-        <div class="form-row-3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+        <div class="form-row-3">
           <div class="form-col">
             <label for="issueStatus">Status</label>
             <select id="issueStatus" class="jira-input">
@@ -933,14 +958,14 @@
           </div>
 
           <div class="form-col">
-            <label for="issueDueDate">Due Date / Schedule</label>
+            <label for="issueDueDate">Due Date</label>
             <input type="date" id="issueDueDate" class="jira-input" />
           </div>
         </div>
 
-        <div class="modal-foot" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-          <button type="button" id="assignToMeBtn" class="btn btn-jira-secondary" style="margin-right:auto;">🙋 Assign to Me</button>
-          <div style="display:flex; gap:10px;">
+        <div class="modal-foot modal-foot-between">
+          <button type="button" id="assignToMeBtn" class="btn btn-jira-secondary">Assign to me</button>
+          <div class="modal-foot-actions">
             <button type="button" id="cancelIssue" class="btn btn-jira-ghost">Cancel</button>
             <button type="submit" class="btn btn-jira-primary">Save Issue</button>
           </div>
@@ -949,32 +974,33 @@
     </div>
   </div>
 
-  <!-- AI Assistant Prompt Generator Modal -->
+  <!-- AI Copilot Prompt Modal -->
   <div id="aiPromptModal" class="jira-modal-overlay hidden">
     <div class="jira-modal-dialog">
       <div class="modal-head">
-        <h2>AI Assistant Task Generator</h2>
-        <button id="closeAiPromptModal" class="close-btn">&times;</button>
+        <h2>AI Task Breakdown</h2>
+        <button type="button" id="closeAiPromptModal" class="close-btn" aria-label="Close">&times;</button>
       </div>
       <div class="form-row">
-        <label for="aiPromptText">Prompt Natural Language</label>
-        <textarea id="aiPromptText" class="jira-input" rows="3" placeholder="Contoh: Buatkan task perbaikan login bug dan integrasi JWT token prioritas high deadline besok"></textarea>
+        <label for="aiPromptText">Describe the engineering task</label>
+        <textarea id="aiPromptText" class="jira-input" rows="3" placeholder="e.g. Fix JWT token refresh race condition and add integration test coverage"></textarea>
       </div>
-      <div id="aiLoading" class="ai-loading hidden">AI Assistant sedang memproses & menguraikan task...</div>
+      <div id="aiLoading" class="ai-loading hidden">Drafting specification and sub-tasks...</div>
       <div class="modal-foot">
         <button type="button" id="cancelAiPrompt" class="btn btn-jira-ghost">Cancel</button>
-        <button type="button" id="submitAiPrompt" class="btn btn-jira-ai">Generate Task with AI</button>
+        <button type="button" id="submitAiPrompt" class="btn btn-jira-primary">Draft Issue</button>
       </div>
     </div>
   </div>
 
-  <!-- Analytics, Workload, Burndown, & CFD Modal -->
+  <!-- Analytics & Burndown Modal -->
   <div id="analyticsModal" class="jira-modal-overlay hidden">
     <div class="jira-modal-dialog wide-dialog">
       <div class="modal-head">
-        <h2>Sprint Velocity, CFD & Team Workload</h2>
-        <button id="closeAnalyticsModal" class="close-btn">&times;</button>
+        <h2>Sprint Analytics &amp; Workload</h2>
+        <button type="button" id="closeAnalyticsModal" class="close-btn" aria-label="Close">&times;</button>
       </div>
+
       <div class="analytics-stats">
         <div class="stat-box">
           <span class="stat-number" id="analyticsTotal">0</span>
@@ -990,15 +1016,13 @@
         </div>
       </div>
 
-      <!-- Team Workload Balance Box -->
       <div class="burndown-container">
-        <h4>Team Workload Distribution (Story Points Allocation)</h4>
-        <div id="workloadList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+        <h4>Team Workload Distribution (Story Points)</h4>
+        <div id="workloadList" class="workload-stack"></div>
       </div>
 
-      <!-- Agile Burndown Chart SVG Canvas -->
       <div class="burndown-container">
-        <h4>Sprint 1 Burndown Chart (Ideal vs Actual Remaining Points)</h4>
+        <h4>Sprint 1 Burndown (Ideal vs. Actual Remaining Points)</h4>
         <div class="burndown-chart-box" id="burndownChartBox"></div>
       </div>
 
@@ -1008,7 +1032,7 @@
     </div>
   </div>
 
-  <div id="jiraToast" class="jira-toast hidden"></div>
+  <div id="jiraToast" class="jira-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

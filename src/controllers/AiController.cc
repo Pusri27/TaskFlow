@@ -93,11 +93,12 @@ void attemptOpenRouterModel(
 
     Json::Value body;
     body["model"] = requestedModel;
-    body["max_tokens"] = 420;
+    body["max_tokens"] = 900;
     body["temperature"] = 0.3;
 
-    // Prevent reasoning-heavy models from exhausting token budget on internal thoughts
-    if (requestedModel.find("nemotron") != std::string::npos) {
+    // Prevent reasoning-heavy free models from burning token budget/latency on hidden thoughts
+    if (requestedModel.find("nemotron") != std::string::npos ||
+        requestedModel == "openrouter/free") {
         Json::Value reasoning;
         reasoning["effort"] = "none";
         body["reasoning"] = reasoning;
@@ -108,9 +109,9 @@ void attemptOpenRouterModel(
     sysMsg["role"] = "system";
     sysMsg["content"] =
         "You are a senior software engineer writing a concise Jira/Linear issue specification. "
-        "Respond in plain English (no emojis, no markdown headings). Format strictly as:\n"
-        "1) One short technical description paragraph (2-3 sentences).\n"
-        "2) A blank line, then the exact heading 'Sub-Tasks:' followed by 4 concise numbered actionable engineering sub-tasks (1. to 4.).";
+        "Respond in plain English (no emojis, no markdown headings, no numbering before the paragraph). "
+        "Write one short technical description paragraph (2-3 sentences), then a blank line, "
+        "then the exact line 'Sub-Tasks:' followed by 4 concise numbered actionable engineering sub-tasks (1. to 4.).";
     messages.append(sysMsg);
 
     Json::Value userMsg;

@@ -1699,6 +1699,7 @@ select.jira-input,
 .cal-picker-group select {
   appearance: none;
   -webkit-appearance: none;
+  -moz-appearance: none;
   background-color: #FFFFFF;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -1731,10 +1732,12 @@ select.jira-input:focus,
 /* Kanban Board */
 .jira-board {
   display: grid;
-  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   flex: 1;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 .jira-column {
@@ -1744,6 +1747,7 @@ select.jira-input:focus,
   padding: 0.7rem;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 360px;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
@@ -2386,7 +2390,7 @@ select.jira-input:focus,
 .jira-modal-dialog {
   background: #FFFFFF;
   border: 1px solid var(--border);
-  width: 100%;
+  width: min(560px, calc(100vw - 24px));
   max-width: 560px;
   border-radius: var(--radius-lg);
   padding: 1.4rem 1.5rem;
@@ -2396,6 +2400,7 @@ select.jira-input:focus,
 }
 
 .wide-dialog {
+  width: min(680px, calc(100vw - 24px));
   max-width: 680px;
 }
 
@@ -2823,21 +2828,24 @@ select.jira-input:focus,
 .jira-toast {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  right: 20px;
+  left: auto;
   background: #111827;
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   padding: 0.65rem 1.05rem;
   border-radius: var(--radius-sm);
+  border: 1px solid #374151;
   box-shadow: var(--shadow-md);
   z-index: 2500;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
+  max-width: calc(100vw - 40px);
 }
 
 /* ==========================================================================
    6. RESPONSIVE LAYOUT
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .landing-links {
     display: none;
   }

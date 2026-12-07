@@ -1924,6 +1924,19 @@ function setupEventListeners() {
 
     portalAuthError.classList.add('hidden');
 
+    if (portalAuthMode === 'register') {
+      if (username.length < 3 || !/^[a-zA-Z0-9_.-]+$/.test(username)) {
+        portalAuthError.textContent = 'Username must be at least 3 characters (letters, numbers, _, ., -).';
+        portalAuthError.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 6) {
+        portalAuthError.textContent = 'Password must be at least 6 characters long.';
+        portalAuthError.classList.remove('hidden');
+        return;
+      }
+    }
+
     try {
       const res = await fetch(`${API_BASE}/auth/${portalAuthMode}`, {
         method: 'POST',
@@ -2323,8 +2336,14 @@ function setupEventListeners() {
           const res = await fetch(`${API_BASE}/tasks`, { method: 'POST', headers, body: JSON.stringify(payload) });
           if (res.ok) {
             const body = await res.json();
-            if (body.data && body.data.id) {
-              newIssue.id = body.data.id;
+            const serverId = body?.data?.id ?? body?.id ?? body?.task?.id;
+            if (serverId) {
+              const oldId = newIssue.id;
+              newIssue.id = serverId;
+              if (activeSubtasks.length > 0) {
+                localStorage.removeItem(`taskflow_subtasks_${oldId}`);
+                localStorage.setItem(`taskflow_subtasks_${serverId}`, JSON.stringify(activeSubtasks));
+              }
               saveUserIssuesToState(currentUser);
             }
           }

@@ -19,6 +19,16 @@ void UserController::registerUser(const drogon::HttpRequestPtr &req,
     std::string username = (*jsonPtr)["username"].asString();
     std::string password = (*jsonPtr)["password"].asString();
 
+    if (username.size() < 3 || password.size() < 6) {
+        Json::Value error;
+        error["error"] = "Username must be at least 3 characters and password at least 6 characters.";
+        auto resp = drogon::HttpResponse::newHttpJsonResponse(error);
+        resp->setStatusCode(drogon::k400BadRequest);
+        resp->addHeader("Access-Control-Allow-Origin", "*");
+        callback(resp);
+        return;
+    }
+
     auto dbClient = drogon::app().getDbClient();
     
     // Check if user already exists in Neon DB

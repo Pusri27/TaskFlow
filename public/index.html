@@ -958,7 +958,10 @@
         </div>
 
         <div class="modal-foot modal-foot-between">
-          <button type="button" id="assignToMeBtn" class="btn btn-jira-secondary">Assign to me</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="assignToMeBtn" class="btn btn-jira-secondary">Assign to me</button>
+            <button type="button" id="deleteIssueBtn" class="btn hidden" style="background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA;">Delete Issue</button>
+          </div>
           <div class="modal-foot-actions">
             <button type="button" id="cancelIssue" class="btn btn-jira-ghost">Cancel</button>
             <button type="submit" class="btn btn-jira-primary">Save Issue</button>

@@ -2298,11 +2298,21 @@ function setupEventListeners() {
         }
         saveUserIssuesToState(currentUser);
 
+        let updateOk = true;
         try {
-          await fetch(`${API_BASE}/tasks/${id}`, { method: 'PUT', headers, body: JSON.stringify(payload) });
-        } catch (err) {}
-        showToast(`Updated issue TF-${id}`);
-        broadcastNotificationToWorkspace(`${currentUser} updated TF-${id}: "${title.slice(0,40)}"`);
+          const putRes = await fetch(`${API_BASE}/tasks/${id}`, { method: 'PUT', headers, body: JSON.stringify(payload) });
+          if (!putRes.ok && putRes.status !== 404) {
+            updateOk = false;
+          }
+        } catch (err) {
+          updateOk = false;
+        }
+        if (updateOk) {
+          showToast(`Updated issue TF-${id}`);
+          broadcastNotificationToWorkspace(`${currentUser} updated TF-${id}: "${title.slice(0,40)}"`);
+        } else {
+          showToast(`Saved locally; server sync warning for TF-${id}`);
+        }
       } else {
         const newIssue = { id: Date.now(), ...payload, subtasks: [...activeSubtasks] };
         issues.unshift(newIssue);
@@ -2328,6 +2338,31 @@ function setupEventListeners() {
       document.getElementById('issueModal').classList.add('hidden');
     };
   }
+
+  // Delete Issue button handler
+  const deleteIssueBtn = document.getElementById('deleteIssueBtn');
+  if (deleteIssueBtn) {
+    deleteIssueBtn.onclick = async () => {
+      const id = document.getElementById('issueId').value;
+      if (!id) return;
+      const currentUser = localStorage.getItem('jira_username') || 'User';
+      const headers = { 'Content-Type': 'application/json' };
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+      issues = issues.filter(i => String(i.id) !== String(id));
+      localStorage.removeItem(`taskflow_subtasks_${id}`);
+      saveUserIssuesToState(currentUser);
+
+      try {
+        await fetch(`${API_BASE}/tasks/${id}`, { method: 'DELETE', headers });
+      } catch (err) {}
+
+      renderView();
+      document.getElementById('issueModal').classList.add('hidden');
+      showToast(`Deleted issue TF-${id}`);
+      broadcastNotificationToWorkspace(`${currentUser} deleted TF-${id}`);
+    };
+  }
 }
 
 function openCreateModalWithStatus(status) {
@@ -2338,6 +2373,8 @@ function openCreateModalWithStatus(status) {
   document.getElementById('issueStatus').value = status;
   document.getElementById('issueDueDate').value = new Date().toISOString().split('T')[0];
   populateAssigneeDropdown('');
+  const delBtn = document.getElementById('deleteIssueBtn');
+  if (delBtn) delBtn.classList.add('hidden');
   document.getElementById('modalTitleText').textContent = 'Create Issue';
   document.getElementById('subtasksSection').classList.remove('hidden');
   showAiPreview(null);
@@ -2361,6 +2398,8 @@ function openEditModal(issue) {
   populateAssigneeDropdown(issue.assignee || '');
 
   document.getElementById('modalTitleText').textContent = `TF-${issue.id} Details`;
+  const delBtn = document.getElementById('deleteIssueBtn');
+  if (delBtn) delBtn.classList.remove('hidden');
   document.getElementById('subtasksSection').classList.remove('hidden');
   document.getElementById('commentsSection').classList.remove('hidden');
   showAiPreview(null);

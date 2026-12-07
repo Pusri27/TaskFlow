@@ -129,7 +129,7 @@ void TaskController::getTaskById(const drogon::HttpRequestPtr &req,
             resp->addHeader("Access-Control-Allow-Origin", "*");
             callback(resp);
         },
-        id
+        static_cast<int>(id)
     );
 }
 
@@ -186,7 +186,7 @@ void TaskController::updateTask(const drogon::HttpRequestPtr &req,
             resp->addHeader("Access-Control-Allow-Origin", "*");
             callback(resp);
         },
-        title, description, status, priority, id
+        title, description, status, priority, static_cast<int>(id)
     );
 }
 
@@ -223,6 +223,6 @@ void TaskController::deleteTask(const drogon::HttpRequestPtr &req,
             resp->addHeader("Access-Control-Allow-Origin", "*");
             callback(resp);
         },
-        id
+        static_cast<int>(id)
     );
 }
